@@ -1,15 +1,14 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: 1 (done — ready for user check before Phase 2)
+- Current phase: 2 (done — ready for user check before Phase 3)
 - Done:
   - Phase 0: Installed packages, Tailwind v4 tokens, dark "light table" shell, `lib/features.ts`, `lib/i18n.ts`, MIT `LICENSE`, git connected to `https://github.com/adarsh-aur/paisapilot.git`.
-  - Phase 1:
-    - Added `components/StatementProvider.tsx` managing active document, transactions, goals, non-overlapping 4s polling (3-minute cap with retry), Supabase anonymous-session persistence, and in-browser fallback when the database is not configured.
-    - Added `components/CountUpInr.tsx` for smooth yearly leak cost count-up (respecting `prefers-reduced-motion`).
-    - Built `app/xray/page.tsx`: sample auto-load (`?source=sample`), drag-and-drop & file picker for PDF/PNG/JPG/CSV, sample CSV/PDF download links, honest Sarvam disclosure, processing scan loop, `partial` warning, signature scan sweep, `reconcile()` balance check stamp (`verified` / `mismatch` with `firstBadRow` / `unverifiable`, plus CSV "Row-by-row balance check"), and clickable leak cards that highlight/filter matching rows.
-    - Built `app/money/page.tsx`: surplus hero card + income/spend/invested/refunds cards, Recharts spending-by-category horizontal bar chart and monthly trend bar chart, instant savings simulator with 3/6/12-month toggle and category sliders, goals CRUD (Supabase or browser fallback), and searchable/filterable transactions list with inline category editing.
-    - Added subtle live scan line to the landing page miniature preview (`app/page.tsx` + `app/globals.css`).
-    - Kept all pre-tested starter files (`lib/*` except new `features.ts`/`i18n.ts`, `app/api/*`, `supabase/*`, `scripts/*`, `tests/*`) untouched.
-- Next: Phase 2 (Ask, voice, evidence drawer, Privacy delete-all) — awaiting user check.
+  - Phase 1: `StatementProvider`, `CountUpInr`, X-Ray (`/xray` with sample, CSV, PDF, scan sweep, balance stamp, leaks), Money (`/money` with surplus hero, Recharts category & monthly charts, savings simulator, goals, editable categories).
+  - Phase 2:
+    - Added `clearAllData()` to `components/StatementProvider.tsx` (deletes `documents` and `goals` via Supabase RLS with cascade, plus clears local storage and in-memory state).
+    - Built `app/ask/page.tsx`: three-language selector & suggested chips (`en-IN`, `bn-IN`, `hi-IN`), large round mic button with live `AudioContext` level ring, `MediaRecorder` with 28 s auto-stop and track cleanup, `File` named `q` sent to `/api/voice/transcribe` then auto-sent to `/api/chat`, plain-text answer rendering, lazy `/api/voice/speak` **Play / Stop / Replay** audio controls, and slide-over **Evidence drawer** showing the transactions filtered by `evidenceRows`.
+    - Built `app/privacy/page.tsx`: honest Sarvam & Supabase storage disclosure, live document/transaction/goal count, and **Delete all my data** with inline confirmation.
+    - All pre-tested starter files left untouched. `.env.local` never opened.
+- Next: Phase 3 (Funds, FD, Bridge) — awaiting user check.
 - Problems / decisions:
   - `next build` requires network access for `next/font/google`; `typecheck` and `test` pass offline.
-  - Not yet tested in Phase 1: visual UI in a real browser, Playwright E2E, live CSV/PDF upload with real Supabase & Sarvam keys, and Vercel deployment.
+  - Not yet tested in Phase 2: real browser mic recording, live Sarvam 105B / Saaras v4 / Bulbul v4 Flash responses, Playwright E2E, and deleting rows in live Supabase.

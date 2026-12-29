@@ -56,6 +56,7 @@ type StatementContextValue = {
   addGoal: (name: string, targetPaise: number, savedPaise: number, targetDate: string | null) => Promise<void>;
   updateGoalSaved: (id: string, savedPaise: number) => Promise<void>;
   deleteGoal: (id: string) => Promise<void>;
+  clearAllData: () => Promise<void>;
   localOnlyMode: boolean;
 };
 
@@ -496,6 +497,30 @@ export function StatementProvider({ children }: { children: ReactNode }) {
     [goals]
   );
 
+  const clearAllData = useCallback(async () => {
+    stopPolling();
+    setPollTimedOut(false);
+    setError(null);
+    const sb = supabase();
+    if (sb && health?.database !== false) {
+      await accessToken();
+      const { error: docErr } = await sb.from("documents").delete().not("id", "is", null);
+      if (docErr) throw new Error("Could not delete your documents.");
+      const { error: goalErr } = await sb.from("goals").delete().not("id", "is", null);
+      if (goalErr) throw new Error("Could not delete your goals.");
+    }
+    try {
+      window.localStorage.removeItem(LOCAL_SAMPLE_KEY);
+      window.localStorage.removeItem(LOCAL_GOALS_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+    setDoc(null);
+    setTxns([]);
+    setGoals([]);
+    setLocalOnlyMode(false);
+  }, [health?.database, stopPolling]);
+
   return (
     <StatementContext.Provider
       value={{
@@ -517,6 +542,7 @@ export function StatementProvider({ children }: { children: ReactNode }) {
         addGoal,
         updateGoalSaved,
         deleteGoal,
+        clearAllData,
         localOnlyMode,
       }}
     >
