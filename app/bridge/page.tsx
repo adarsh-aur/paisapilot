@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Info, ShieldAlert } from "lucide-react";
 import { useStatement } from "@/components/StatementProvider";
-import { byMonth, fdMaturity, sipValue, summarise } from "@/lib/analytics";
+import { byMonth, depositIllustration, sipValue, summarise } from "@/lib/analytics";
 import { inr } from "@/lib/money";
 import fdRates from "@/data/fd-rates.json";
 
@@ -84,8 +84,7 @@ export default function BridgePage() {
 
   const fdIllustration = useMemo(() => {
     if (!activeFd || amountPaise <= 0) return null;
-    // Monthly deposit is illustrated as a lump-sum FD for the chosen horizon using the selected bank's sourced rate.
-    return fdMaturity(amountPaise * months, activeFd.general, months);
+    return depositIllustration(amountPaise * months, activeFd.general, months, activeFd.name);
   }, [activeFd, amountPaise, months]);
 
   const sipIllustration = useMemo(() => {
@@ -203,13 +202,20 @@ export default function BridgePage() {
       <section className="grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-edge bg-film p-5">
           <p className="text-[13px] font-medium text-muted">
-            FD lump-sum illustration ({inr(amountPaise * months)} held {months}m)
+            {fdIllustration?.mode === "annual_payout"
+              ? `Deposit total (${inr(amountPaise * months)} held ${months}m, paid yearly)`
+              : `FD lump-sum illustration (${inr(amountPaise * months)} held ${months}m)`}
           </p>
           <p className="mt-2 font-mono text-[28px] font-semibold text-paper tabular-nums">
-            {fdIllustration ? inr(fdIllustration.maturityPaise) : "—"}
+            {fdIllustration ? inr(fdIllustration.totalPaise) : "—"}
           </p>
           {activeFd && (
             <p className="mt-1 text-[12px] text-muted">
+              {fdIllustration?.mode === "annual_payout" && fdIllustration.yearlyInterestPaise !== null
+                ? `Yearly interest ${inr(fdIllustration.yearlyInterestPaise)} (not reinvested) · Total interest ${inr(fdIllustration.interestPaise)} · `
+                : fdIllustration?.mode === "yearly_compounding"
+                  ? "Yearly compounding · "
+                  : ""}
               Rate {activeFd.general.toFixed(2)}% p.a. ({activeFd.name}, effective {activeFd.effectiveDate}, verified {fdRates.verifiedOn})
             </p>
           )}

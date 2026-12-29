@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ExternalLink, Info } from "lucide-react";
 import { ExploreTabs } from "@/components/ExploreTabs";
-import { fdMaturity } from "@/lib/analytics";
+import { depositIllustration } from "@/lib/analytics";
 import { inr } from "@/lib/money";
 import fdRates from "@/data/fd-rates.json";
 
@@ -80,7 +80,7 @@ export default function FdPage() {
     if (!activeRow) return null;
     const principalPaise = Math.max(0, Math.round(Number(principalRupees) * 100));
     if (!Number.isFinite(principalPaise) || principalPaise <= 0) return null;
-    return fdMaturity(principalPaise, activeRate, activeRow.tenureMonths);
+    return depositIllustration(principalPaise, activeRate, activeRow.tenureMonths, activeRow.name);
   }, [activeRow, activeRate, principalRupees]);
 
   return (
@@ -249,7 +249,11 @@ export default function FdPage() {
             FD Maturity Calculator (Illustrative)
           </h2>
           <p className="mt-1 text-[13px] text-muted">
-            Quarterly compounding illustration. Banks may use different day-count rules.
+            {calc?.mode === "annual_payout"
+              ? "Pays interest every year without reinvesting it (quarterly compounding within each year)."
+              : calc?.mode === "yearly_compounding"
+                ? "Cumulative deposit compounding yearly."
+                : "Quarterly compounding illustration. Banks may use different day-count rules."}
           </p>
 
           <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -286,24 +290,49 @@ export default function FdPage() {
 
           {calc && (
             <div className="mt-4 grid gap-3 rounded-xl border border-edge bg-ink p-4 sm:grid-cols-3">
-              <div>
-                <p className="text-[13px] text-muted">Rate used</p>
-                <p className="mt-1 font-mono text-[20px] font-semibold text-paper tabular-nums">
-                  {activeRate.toFixed(2)}% p.a.
-                </p>
-              </div>
-              <div>
-                <p className="text-[13px] text-muted">Interest earned</p>
-                <p className="mt-1 font-mono text-[20px] font-semibold text-clear tabular-nums">
-                  {inr(calc.interestPaise)}
-                </p>
-              </div>
-              <div>
-                <p className="text-[13px] text-muted">Maturity amount</p>
-                <p className="mt-1 font-mono text-[20px] font-semibold text-scan tabular-nums">
-                  {inr(calc.maturityPaise)}
-                </p>
-              </div>
+              {calc.mode === "annual_payout" ? (
+                <>
+                  <div>
+                    <p className="text-[13px] text-muted">Yearly interest ({activeRate.toFixed(2)}% p.a.)</p>
+                    <p className="mt-1 font-mono text-[20px] font-semibold text-clear tabular-nums">
+                      {inr(calc.yearlyInterestPaise ?? 0)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[13px] text-muted">Total interest</p>
+                    <p className="mt-1 font-mono text-[20px] font-semibold text-paper tabular-nums">
+                      {inr(calc.interestPaise)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[13px] text-muted">Total (principal + interest)</p>
+                    <p className="mt-1 font-mono text-[20px] font-semibold text-scan tabular-nums">
+                      {inr(calc.totalPaise)}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <p className="text-[13px] text-muted">Rate used</p>
+                    <p className="mt-1 font-mono text-[20px] font-semibold text-paper tabular-nums">
+                      {activeRate.toFixed(2)}% p.a.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[13px] text-muted">Interest earned</p>
+                    <p className="mt-1 font-mono text-[20px] font-semibold text-clear tabular-nums">
+                      {inr(calc.interestPaise)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[13px] text-muted">Maturity amount</p>
+                    <p className="mt-1 font-mono text-[20px] font-semibold text-scan tabular-nums">
+                      {inr(calc.totalPaise)}
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
           )}
 

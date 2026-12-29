@@ -72,6 +72,33 @@ export const fdMaturity = (principalPaise: number, annualRatePct: number, months
   return { maturityPaise, interestPaise: maturityPaise - principalPaise };
 };
 
+/**
+ * Deposit illustration by issuer rule:
+ * - Post Office TD: quarterly compounding within each year, paid out yearly without reinvestment.
+ * - LIC Housing Finance: cumulative yearly compounding.
+ * - Banks: quarterly compounding.
+ */
+export const depositIllustration = (principalPaise: number, annualRatePct: number, months: number, issuerName: string) => {
+  if (/post office/i.test(issuerName)) {
+    const yearlyInterestPaise = Math.round(principalPaise * (Math.pow(1 + annualRatePct / 100 / 4, 4) - 1));
+    const interestPaise = Math.round(yearlyInterestPaise * (months / 12));
+    return {
+      mode: "annual_payout" as const,
+      yearlyInterestPaise,
+      interestPaise,
+      totalPaise: principalPaise + interestPaise,
+    };
+  }
+  const perYear = /lic housing finance/i.test(issuerName) ? 1 : 4;
+  const { maturityPaise, interestPaise } = fdMaturity(principalPaise, annualRatePct, months, perYear);
+  return {
+    mode: perYear === 1 ? ("yearly_compounding" as const) : ("quarterly_compounding" as const),
+    yearlyInterestPaise: null,
+    interestPaise,
+    totalPaise: maturityPaise,
+  };
+};
+
 /** Contribution at the start of each month. The return is an assumption chosen by the user. */
 export const sipValue = (monthlyPaise: number, annualRatePct: number, months: number) => {
   const r = annualRatePct / 100 / 12;

@@ -12,6 +12,14 @@
     {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 12, "general": 6.60, "senior": 7.10},
     {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 24, "general": 6.65, "senior": 7.15},
     {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 36, "general": 6.90, "senior": 7.50},
-    {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 60, "general": 6.75, "senior": 7.25}
+    {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 60, "general": 6.75, "senior": 7.25},
+    {"name": "Post Office Time Deposit (government scheme)", "sourceUrl": "https://www.indiapost.gov.in/banking-services/savings", "effectiveDate": "2026-10-01", "tenureMonths": 12, "general": 6.90, "senior": 6.90},
+    {"name": "Post Office Time Deposit (government scheme)", "sourceUrl": "https://www.indiapost.gov.in/banking-services/savings", "effectiveDate": "2026-10-01", "tenureMonths": 24, "general": 7.00, "senior": 7.00},
+    {"name": "Post Office Time Deposit (government scheme)", "sourceUrl": "https://www.indiapost.gov.in/banking-services/savings", "effectiveDate": "2026-10-01", "tenureMonths": 36, "general": 7.10, "senior": 7.10},
+    {"name": "Post Office Time Deposit (government scheme)", "sourceUrl": "https://www.indiapost.gov.in/banking-services/savings", "effectiveDate": "2026-10-01", "tenureMonths": 60, "general": 7.50, "senior": 7.50},
+    {"name": "LIC Housing Finance deposit (company, not DICGC insured)", "sourceUrl": "https://www.lichousing.com/sanchay-public-deposit", "effectiveDate": "2026-12-21", "tenureMonths": 12, "general": 7.05, "senior": 7.30},
+    {"name": "LIC Housing Finance deposit (company, not DICGC insured)", "sourceUrl": "https://www.lichousing.com/sanchay-public-deposit", "effectiveDate": "2026-12-21", "tenureMonths": 24, "general": 7.45, "senior": 7.70},
+    {"name": "LIC Housing Finance deposit (company, not DICGC insured)", "sourceUrl": "https://www.lichousing.com/sanchay-public-deposit", "effectiveDate": "2026-12-21", "tenureMonths": 36, "general": 7.95, "senior": 8.20},
+    {"name": "LIC Housing Finance deposit (company, not DICGC insured)", "sourceUrl": "https://www.lichousing.com/sanchay-public-deposit", "effectiveDate": "2026-12-21", "tenureMonths": 60, "general": 7.95, "senior": 8.20}
   ]
 }
