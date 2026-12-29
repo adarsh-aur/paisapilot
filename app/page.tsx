@@ -49,8 +49,12 @@ export default function LandingPage() {
 
       <section
         aria-label="Statement preview"
-        className="rounded-2xl border border-edge bg-film p-5 lg:col-span-5"
+        className="relative overflow-hidden rounded-2xl border border-edge bg-film p-5 lg:col-span-5"
       >
+        <div
+          aria-hidden="true"
+          className="scan-sweep pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-scan"
+        />
         <div className="mb-4 flex items-center justify-between border-b border-edge pb-3">
           <span className="font-mono text-[13px] text-muted">
             SAMPLE BANK · SYNTHETIC

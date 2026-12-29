@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from "react";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { StatementProvider } from "@/components/StatementProvider";
 import { AppShell } from "@/components/AppShell";
 
 const bricolage = Bricolage_Grotesque({
@@ -59,7 +60,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="font-sans antialiased">
         <LanguageProvider>
-          <AppShell>{children}</AppShell>
+          <StatementProvider>
+            <AppShell>{children}</AppShell>
+          </StatementProvider>
         </LanguageProvider>
       </body>
     </html>

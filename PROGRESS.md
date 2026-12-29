@@ -1,18 +1,15 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: 0 (done — ready for user check before Phase 1)
+- Current phase: 1 (done — ready for user check before Phase 2)
 - Done:
-  - Read `AGENTS.md`, `PAISAPILOT_BUILD_SPEC.md`, and `PROGRESS.md`.
-  - Installed `tailwindcss@4`, `@tailwindcss/postcss`, `recharts`, `lucide-react`, `motion`, and dev dependency `@playwright/test`.
-  - Did not add `@supabase/ssr`, middleware, or shadcn.
-  - Added `postcss.config.mjs`, `app/globals.css` (dark "light table" theme tokens), `lib/features.ts` (all P1/P2 flags `false`), `lib/i18n.ts` (`en-IN`, `bn-IN`, `hi-IN`).
-  - Added `components/LanguageProvider.tsx`, `components/HealthBanner.tsx`, `components/AppShell.tsx` (88px left rail on desktop, mobile bottom bar, Privacy link, language switch).
-  - Added `app/layout.tsx` (Google Fonts: Bricolage Grotesque, Noto Sans, Noto Sans Bengali, Noto Sans Devanagari, IBM Plex Mono), landing page `app/page.tsx`, and P0 shell routes `/xray`, `/money`, `/ask`, `/privacy`.
-  - Added MIT `LICENSE`.
-  - Initialized git repository on `main` and connected remote `origin` to `https://github.com/adarsh-aur/paisapilot.git`.
-  - Ran `npm run typecheck`, `npm test` (12 core tests + DB row isolation and quota checks), and `npm run build` — all passed.
-- Next: Phase 1 (X-Ray, sample, CSV, PDF, Money) — awaiting user check.
+  - Phase 0: Installed packages, Tailwind v4 tokens, dark "light table" shell, `lib/features.ts`, `lib/i18n.ts`, MIT `LICENSE`, git connected to `https://github.com/adarsh-aur/paisapilot.git`.
+  - Phase 1:
+    - Added `components/StatementProvider.tsx` managing active document, transactions, goals, non-overlapping 4s polling (3-minute cap with retry), Supabase anonymous-session persistence, and in-browser fallback when the database is not configured.
+    - Added `components/CountUpInr.tsx` for smooth yearly leak cost count-up (respecting `prefers-reduced-motion`).
+    - Built `app/xray/page.tsx`: sample auto-load (`?source=sample`), drag-and-drop & file picker for PDF/PNG/JPG/CSV, sample CSV/PDF download links, honest Sarvam disclosure, processing scan loop, `partial` warning, signature scan sweep, `reconcile()` balance check stamp (`verified` / `mismatch` with `firstBadRow` / `unverifiable`, plus CSV "Row-by-row balance check"), and clickable leak cards that highlight/filter matching rows.
+    - Built `app/money/page.tsx`: surplus hero card + income/spend/invested/refunds cards, Recharts spending-by-category horizontal bar chart and monthly trend bar chart, instant savings simulator with 3/6/12-month toggle and category sliders, goals CRUD (Supabase or browser fallback), and searchable/filterable transactions list with inline category editing.
+    - Added subtle live scan line to the landing page miniature preview (`app/page.tsx` + `app/globals.css`).
+    - Kept all pre-tested starter files (`lib/*` except new `features.ts`/`i18n.ts`, `app/api/*`, `supabase/*`, `scripts/*`, `tests/*`) untouched.
+- Next: Phase 2 (Ask, voice, evidence drawer, Privacy delete-all) — awaiting user check.
 - Problems / decisions:
-  - No files in the pre-tested starter (`lib/analytics.ts`, `lib/categories.ts`, `lib/client.ts`, `lib/csv.ts`, `lib/money.ts`, `lib/sample.ts`, `lib/types.ts`, `lib/server/*`, `app/api/*`, `supabase/*`, `scripts/*`, `tests/*`) were modified.
-  - `Explore` and `Bridge` nav items are hidden by `lib/features.ts` until Phase 3/4 so there are no dead links or half-built tabs.
-  - `next build` requires network access to fetch `next/font/google` fonts; all other checks (`typecheck`, `test`) pass offline.
-  - Not yet tested in Phase 0: visual UI in browser, Playwright E2E, live Supabase/Sarvam connections, Vercel deployment.
+  - `next build` requires network access for `next/font/google`; `typecheck` and `test` pass offline.
+  - Not yet tested in Phase 1: visual UI in a real browser, Playwright E2E, live CSV/PDF upload with real Supabase & Sarvam keys, and Vercel deployment.

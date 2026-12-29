@@ -40,7 +40,52 @@ body {
   outline-offset: 2px;
 }
 
+.scan-sweep {
+  animation: paisapilot-scan-sweep 2.2s ease-in-out infinite;
+}
+
+.scan-sweep-once {
+  animation: paisapilot-scan-sweep-once 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes paisapilot-scan-sweep {
+  0% {
+    top: 0%;
+    opacity: 0.25;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 98%;
+    opacity: 0.25;
+  }
+}
+
+@keyframes paisapilot-scan-sweep-once {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+  92% {
+    top: 98%;
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scan-sweep,
+  .scan-sweep-once {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
