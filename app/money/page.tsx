@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { useStatement } from "@/components/StatementProvider";
 import { useLang } from "@/components/LanguageProvider";
+import { MoneyInsights } from "@/components/MoneyInsights";
 import { byMonth, simulate, summarise } from "@/lib/analytics";
 import { CATEGORIES, type Category } from "@/lib/categories";
 import { inr, toPaise } from "@/lib/money";
@@ -200,6 +201,8 @@ export default function MoneyPage() {
           Viewing sample data in this browser (database is not connected yet). Edits persist in this browser only.
         </div>
       )}
+
+      <MoneyInsights txns={txns} closingPaise={doc.closing_paise} />
 
       {/* Big surplus hero + stats */}
       <section className="grid gap-4 lg:grid-cols-12">

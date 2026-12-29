@@ -11,6 +11,7 @@ import {
 } from "react";
 import { accessToken, api, supabase } from "@/lib/client";
 import { parseStatementCsv } from "@/lib/csv";
+import { BUDGETS_STORAGE_KEY } from "@/lib/insights";
 import { sampleStatement } from "@/lib/sample";
 import type { Category } from "@/lib/categories";
 import type { Txn } from "@/lib/types";
@@ -512,6 +513,7 @@ export function StatementProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.removeItem(LOCAL_SAMPLE_KEY);
       window.localStorage.removeItem(LOCAL_GOALS_KEY);
+      window.localStorage.removeItem(BUDGETS_STORAGE_KEY);
     } catch {
       // Ignore storage errors.
     }

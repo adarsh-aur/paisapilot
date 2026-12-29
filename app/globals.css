@@ -80,6 +80,39 @@ body {
   }
 }
 
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0a1020 !important;
+  }
+
+  aside,
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-card {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0a1020 !important;
+    break-inside: avoid;
+  }
+
+  .print-muted {
+    color: #475569 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scan-sweep,
   .scan-sweep-once {

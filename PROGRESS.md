@@ -1,17 +1,15 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: 4 (done — all feature phases complete; ready for user check and Section 8 testing/freeze)
+- Current phase: Post-Phase 4 enhancements (done — ready for user check)
 - Done:
-  - Phase 0: Installed packages, Tailwind v4 tokens, dark "light table" shell, `lib/features.ts`, `lib/i18n.ts`, MIT `LICENSE`, git connected to `https://github.com/adarsh-aur/paisapilot.git`.
-  - Phase 1: `StatementProvider`, `CountUpInr`, X-Ray (`/xray`), Money (`/money`).
-  - Phase 2: Ask (`/ask` with 3 languages, voice mic, TTS Play/Stop/Replay, Evidence drawer), Privacy (`/privacy` with Delete all my data).
-  - Phase 3: Explore tabs, Funds (`/explore/funds`), FDs (`/explore/fd`), Money Bridge (`/bridge`).
-  - Phase 4:
-    - Added `components/SafeTradingView.tsx` wrapping `TradingViewMini` with an ErrorBoundary and load/iframe fallback so if a widget fails it hides cleanly and keeps the stored summary.
-    - Built `app/explore/ipo/page.tsx`: renders `data/research.json` IPO summaries (`transline`, `shriram`), key points & risks with PDF page numbers, source PDF links, processed dates, and for Transline displays `"Open 28 to 30 Dec 2026"` linked to `https://dhan.co/blog/ipo/transline-technologies-ipo-in-focus/`.
-    - Built `app/explore/stocks/page.tsx`: maps `tcs` → `BSE:TCS`, `infosys` → `BSE:INFY`, `reliance` → `BSE:RELIANCE` with `SafeTradingView` alongside stored Q2FY27 summaries, PDF page numbers, and source PDF links.
-    - Enabled `ipo: true` and `stocks: true` in `lib/features.ts`.
-    - Did not modify `data/research.json`, `components/TradingViewMini.tsx`, or any other pre-tested starter file.
-- Next: Final freeze — Section 8 verification (secret scan, Playwright E2E, live tests, README).
+  - Phase 0–4 complete (X-Ray, Money, Ask with voice/TTS/evidence, Privacy, Funds, FDs, Bridge, IPOs, Stocks).
+  - Insights & reporting:
+    - Added `lib/insights.ts` (deterministic, integer paise): `daysInMonth`, `monthStory`, `moneyMetrics`, `budgetStatus`, `worthChecking`, `upcomingBills`, `monthEndEstimate`.
+    - Added `tests/insights.test.ts` (7 unit tests) and added it to `package.json` `test` script (now 19/19 unit tests + DB row-isolation and quota checks).
+    - Added `components/MoneyInsights.tsx` (English, Hindi, Bengali) mounted at the top of `/money`: "Where did my money go" story, savings rate, avg daily spend, MoM category change, localStorage monthly budgets (80% warning, 100% over, projected overrun), "Worth checking" review items (duplicates, bank charges, spikes — never worded as fraud), upcoming bills with price changes, and labelled month-end balance estimate.
+    - Added printable report route `app/money/report/page.tsx` with `@media print` styles in `app/globals.css`.
+    - Cleared `BUDGETS_STORAGE_KEY` in `StatementProvider.clearAllData()` on Privacy "Delete all my data".
+    - Added TradingView symbol mappings for `hdfc`/`hdfcbank` → `BSE:HDFCBANK`, `wipro` → `BSE:WIPRO`, `hcl`/`hcltech` → `BSE:HCLTECH` in `app/explore/stocks/page.tsx`.
+- Next: Section 8 verification (secret scan, Playwright E2E, live tests, README).
 - Problems / decisions:
+  - `data/research.json` currently contains `tcs`, `infosys`, `reliance`; the new stock ID mappings are ready as soon as those entries are added to `data/research.json`.
   - `next build` requires network access for `next/font/google`; `typecheck` and `test` pass offline.
-  - Not yet tested in Phase 4: live TradingView iframe rendering in a browser, visual layout check at 360px/1440px, and Playwright E2E.

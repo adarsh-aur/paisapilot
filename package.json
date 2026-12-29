@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/core.test.ts && node tests/db.mjs",
+    "test": "tsx --test tests/core.test.ts tests/insights.test.ts && node tests/db.mjs",
     "sample": "tsx scripts/make-sample.ts",
     "ingest": "tsx --env-file=.env.local scripts/ingest.ts"
   },

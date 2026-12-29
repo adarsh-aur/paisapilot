@@ -26,6 +26,11 @@ const TV_SYMBOL: Record<string, string> = {
   tcs: "BSE:TCS",
   infosys: "BSE:INFY",
   reliance: "BSE:RELIANCE",
+  hdfc: "BSE:HDFCBANK",
+  hdfcbank: "BSE:HDFCBANK",
+  wipro: "BSE:WIPRO",
+  hcl: "BSE:HCLTECH",
+  hcltech: "BSE:HCLTECH",
 };
 
 function initials(name: string) {
