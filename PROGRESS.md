@@ -1,5 +1,5 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: Freeze & Section 8 Verification Complete
+- Current phase: Complete (Section 8 verified + README with screenshots pushed)
 - Done:
   - Phase 0–4 + Money Insights & Printable Report + UXDA Light Bank UI Refinement complete.
   - Added `playwright.config.ts` and `tests/e2e/paisapilot.spec.ts` (8 E2E tests across 1440×900 desktop and 390×844 / 360×800 mobile).
