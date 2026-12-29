@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #0A1020;
-  --color-film: #121B30;
-  --color-edge: #24304D;
-  --color-paper: #EDF2FA;
-  --color-muted: #93A0BC;
-  --color-scan: #5CE1FF;
-  --color-clear: #3DDC97;
-  --color-leak: #FF8F5E;
-  --color-violet: #B7A4FF;
-  --color-gold: #FFD166;
+  --color-ink: #F7F5F0;
+  --color-film: #FFFFFF;
+  --color-subtle: #EFECE4;
+  --color-edge: #E5E0D5;
+  --color-paper: #17191C;
+  --color-muted: #5C626E;
+  --color-scan: #115E59;
+  --color-scan-bright: #0D9488;
+  --color-clear: #15803D;
+  --color-leak: #C2410C;
+  --color-violet: #4F46E5;
+  --color-gold: #B45309;
 
   --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
   --font-sans: var(--font-noto-sans), var(--font-noto-bn), var(--font-noto-hi), "Noto Sans", sans-serif;
@@ -18,15 +20,15 @@
 }
 
 :root {
-  color-scheme: dark;
-  background-color: #0A1020;
-  color: #EDF2FA;
+  color-scheme: light;
+  background-color: #F7F5F0;
+  color: #17191C;
 }
 
 html,
 body {
-  background-color: #0A1020;
-  color: #EDF2FA;
+  background-color: #F7F5F0;
+  color: #17191C;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -36,12 +38,12 @@ body {
 }
 
 *:focus-visible {
-  outline: 2px solid #5CE1FF;
+  outline: 2px solid #115E59;
   outline-offset: 2px;
 }
 
 .scan-sweep {
-  animation: paisapilot-scan-sweep 2.2s ease-in-out infinite;
+  animation: paisapilot-scan-sweep 2.4s ease-in-out infinite;
 }
 
 .scan-sweep-once {
@@ -50,7 +52,7 @@ body {
 
 @keyframes paisapilot-scan-sweep {
   0% {
-    top: 0%;
+    top: 2%;
     opacity: 0.25;
   }
   15% {
@@ -60,7 +62,7 @@ body {
     opacity: 1;
   }
   100% {
-    top: 98%;
+    top: 96%;
     opacity: 0.25;
   }
 }
@@ -84,7 +86,7 @@ body {
   html,
   body {
     background: #ffffff !important;
-    color: #0a1020 !important;
+    color: #17191C !important;
   }
 
   aside,
@@ -104,8 +106,9 @@ body {
   .print-card {
     background: #ffffff !important;
     border-color: #cbd5e1 !important;
-    color: #0a1020 !important;
+    color: #17191C !important;
     break-inside: avoid;
+    box-shadow: none !important;
   }
 
   .print-muted {

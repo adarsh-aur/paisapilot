@@ -47,9 +47,21 @@ const ibmMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PaisaPilot",
+  title: "PaisaPilot — See where your money really goes",
   description:
     "X-ray any money document, check every rupee, and ask about it in Bengali, Hindi or English.",
+  openGraph: {
+    title: "PaisaPilot — See where your money really goes",
+    description:
+      "X-ray any money document, check every rupee, and ask about it in Bengali, Hindi or English.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PaisaPilot — See where your money really goes",
+    description:
+      "X-ray any money document, check every rupee, and ask about it in Bengali, Hindi or English.",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

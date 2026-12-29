@@ -168,9 +168,7 @@ export function MoneyInsights({
     try {
       const raw = window.localStorage.getItem(BUDGETS_STORAGE_KEY);
       if (raw) setBudgets(JSON.parse(raw) as Record<string, number>);
-    } catch {
-      // Ignore storage errors.
-    }
+    } catch {}
   }, []);
 
   const setBudgetRupees = (cat: string, val: string) => {
@@ -179,9 +177,7 @@ export function MoneyInsights({
       const next = { ...prev, [cat]: rupees * 100 };
       try {
         window.localStorage.setItem(BUDGETS_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage errors.
-      }
+      } catch {}
       return next;
     });
   };
@@ -198,12 +194,15 @@ export function MoneyInsights({
 
   return (
     <div className="space-y-6">
-      {/* 1. Plain-language monthly story + printable report link */}
-      <section className="rounded-2xl border border-scan/40 bg-film p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* 1. Plain-language monthly story */}
+      <section className="rounded-2xl border border-scan/25 bg-film p-5 shadow-xs sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[20px] font-semibold text-paper">
-              {l.storyTitle} ({story.month})
+            <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-scan">
+              Monthly snapshot · {story.month}
+            </p>
+            <h2 className="mt-1 font-display text-[20px] font-semibold text-paper">
+              {l.storyTitle}
             </h2>
             <p className="mt-2 max-w-3xl text-[15px] leading-6 text-paper">
               {buildStoryParagraph(lang, story)}
@@ -211,9 +210,9 @@ export function MoneyInsights({
           </div>
           <Link
             href="/money/report"
-            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-edge bg-ink px-3.5 text-[13px] font-medium text-scan hover:border-scan/60"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-edge bg-ink px-3.5 text-[13px] font-medium text-paper hover:border-scan/50"
           >
-            <Printer className="h-4 w-4" aria-hidden="true" />
+            <Printer className="h-4 w-4 text-scan" aria-hidden="true" />
             <span>{l.reportBtn}</span>
           </Link>
         </div>
@@ -222,13 +221,13 @@ export function MoneyInsights({
       {/* 2. Savings rate, avg daily spend, MoM change */}
       <section className="grid gap-4 lg:grid-cols-12">
         <div className="grid grid-cols-2 gap-3 lg:col-span-5">
-          <div className="rounded-2xl border border-edge bg-film p-4">
+          <div className="rounded-2xl border border-edge bg-film p-4 shadow-xs">
             <p className="text-[13px] text-muted">{l.savingsRate}</p>
             <p className="mt-1 font-mono text-[26px] font-semibold text-clear tabular-nums">
               {metrics.savingsRatePct === null ? "—" : `${metrics.savingsRatePct.toFixed(1)}%`}
             </p>
           </div>
-          <div className="rounded-2xl border border-edge bg-film p-4">
+          <div className="rounded-2xl border border-edge bg-film p-4 shadow-xs">
             <p className="text-[13px] text-muted">{l.avgDaily}</p>
             <p className="mt-1 font-mono text-[26px] font-semibold text-paper tabular-nums">
               {inr(metrics.avgDailySpendPaise)}
@@ -236,7 +235,7 @@ export function MoneyInsights({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-edge bg-film p-4 lg:col-span-7">
+        <div className="rounded-2xl border border-edge bg-film p-4 shadow-xs lg:col-span-7">
           <h3 className="font-display text-[16px] font-semibold text-paper">
             {l.momTitle}
             {metrics.prevMonth ? ` (${metrics.prevMonth} → ${metrics.latestMonth})` : ""}
@@ -247,11 +246,11 @@ export function MoneyInsights({
               return (
                 <div
                   key={m.category}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-edge bg-ink px-3 py-2 text-[13px]"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-subtle/70 px-3 py-2 text-[13px]"
                 >
                   <span className="capitalize text-paper">{m.category.replace("_", " ")}</span>
                   <span
-                    className={`inline-flex items-center gap-1 font-mono tabular-nums ${
+                    className={`inline-flex items-center gap-1 font-mono font-medium tabular-nums ${
                       up ? "text-leak" : "text-clear"
                     }`}
                   >
@@ -272,7 +271,7 @@ export function MoneyInsights({
       </section>
 
       {/* 3. Monthly budgets per category */}
-      <section className="rounded-2xl border border-edge bg-film p-5">
+      <section className="rounded-2xl border border-edge bg-film p-5 shadow-xs">
         <h2 className="font-display text-[18px] font-semibold text-paper">{l.budgetsTitle}</h2>
         <p className="mt-0.5 text-[13px] text-muted">{l.budgetsSub}</p>
 
@@ -295,7 +294,7 @@ export function MoneyInsights({
                   : "bg-clear";
 
             return (
-              <div key={cat} className="rounded-xl border border-edge bg-ink p-3.5">
+              <div key={cat} className="rounded-xl border border-edge bg-ink/60 p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <label htmlFor={`budget-${cat}`} className="text-[14px] font-medium capitalize text-paper">
                     {cat.replace("_", " ")}
@@ -312,7 +311,7 @@ export function MoneyInsights({
                   />
                 </div>
 
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-film">
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-subtle">
                   <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${barWidth}%` }} />
                 </div>
 
@@ -322,13 +321,13 @@ export function MoneyInsights({
                     {budgetPaise > 0 ? ` / ${inr(budgetPaise)} (${status.pct}%)` : ""}
                   </span>
                   {budgetPaise > 0 && status.level === "over" && (
-                    <span className="font-medium text-leak">{l.over100}</span>
+                    <span className="font-semibold text-leak">{l.over100}</span>
                   )}
                   {budgetPaise > 0 && status.level === "warning" && (
-                    <span className="font-medium text-leak">{l.warn80}</span>
+                    <span className="font-semibold text-leak">{l.warn80}</span>
                   )}
                   {budgetPaise > 0 && status.level === "projected_overrun" && (
-                    <span className="font-medium text-gold">
+                    <span className="font-semibold text-gold">
                       {l.projOver}: +{inr(status.projectedOverrunPaise)}
                     </span>
                   )}
@@ -341,7 +340,7 @@ export function MoneyInsights({
 
       {/* 4. Worth checking + 5. Upcoming bills & month-end estimate */}
       <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-edge bg-film p-5">
+        <div className="rounded-2xl border border-edge bg-film p-5 shadow-xs">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-leak" aria-hidden="true" />
             <h2 className="font-display text-[18px] font-semibold text-paper">{l.checkTitle}</h2>
@@ -350,17 +349,17 @@ export function MoneyInsights({
 
           <div className="mt-4 space-y-2.5">
             {checks.length === 0 ? (
-              <p className="rounded-xl border border-edge bg-ink p-4 text-[13px] text-muted">
+              <p className="rounded-xl bg-subtle/60 p-4 text-[13px] text-muted">
                 {l.checkEmpty}
               </p>
             ) : (
               checks.map((item, idx) => (
                 <div
                   key={`${item.kind}-${item.rows.join("-")}-${idx}`}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-leak/40 bg-ink p-3"
+                  className="flex items-start justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50/50 p-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-[12px] font-medium text-leak">
+                    <p className="text-[12px] font-semibold text-leak">
                       {item.kind === "duplicate"
                         ? l.dup
                         : item.kind === "bank_charge"
@@ -383,7 +382,7 @@ export function MoneyInsights({
 
         <div className="space-y-4">
           {estimate && (
-            <div className="rounded-2xl border border-edge bg-film p-5">
+            <div className="rounded-2xl border border-edge bg-film p-5 shadow-xs">
               <p className="text-[13px] font-medium text-muted">{l.estimateTitle}</p>
               <p className="mt-1 font-mono text-[30px] font-semibold text-scan tabular-nums">
                 {inr(estimate.estimatedBalancePaise)}
@@ -392,7 +391,7 @@ export function MoneyInsights({
             </div>
           )}
 
-          <div className="rounded-2xl border border-edge bg-film p-5">
+          <div className="rounded-2xl border border-edge bg-film p-5 shadow-xs">
             <div className="flex items-center gap-2">
               <CalendarClock className="h-5 w-5 text-scan" aria-hidden="true" />
               <h2 className="font-display text-[18px] font-semibold text-paper">{l.billsTitle}</h2>
@@ -401,14 +400,14 @@ export function MoneyInsights({
 
             <div className="mt-4 space-y-2.5">
               {bills.length === 0 ? (
-                <p className="rounded-xl border border-edge bg-ink p-4 text-[13px] text-muted">
+                <p className="rounded-xl bg-subtle/60 p-4 text-[13px] text-muted">
                   {l.billsEmpty}
                 </p>
               ) : (
                 bills.map((b) => (
                   <div
                     key={b.merchant}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-edge bg-ink p-3"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-ink/60 px-3.5 py-3"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-[14px] font-medium text-paper">{b.merchant}</p>

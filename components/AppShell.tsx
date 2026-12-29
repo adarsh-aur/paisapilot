@@ -15,6 +15,7 @@ import { FEATURES, hasExplore } from "@/lib/features";
 import { LANG_OPTIONS, t } from "@/lib/i18n";
 import { useLang } from "./LanguageProvider";
 import { HealthBanner } from "./HealthBanner";
+import { PaisaPilotLogo } from "./PaisaPilotLogo";
 
 type NavItem = {
   href: string;
@@ -50,13 +51,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <Link
           href="/"
-          className="mb-8 flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-ink text-scan transition-colors hover:border-scan"
+          className="mb-7 flex h-11 w-11 items-center justify-center rounded-xl transition-transform hover:scale-[1.03]"
           aria-label={t(lang, "brand")}
         >
-          <ScanLine className="h-5 w-5" aria-hidden="true" />
+          <PaisaPilotLogo size={38} showWordmark={false} />
         </Link>
 
-        <nav className="flex flex-1 flex-col items-center gap-2">
+        <nav className="flex flex-1 flex-col items-center gap-1.5">
           {navItems.map((item) => {
             const active = item.match(pathname);
             const Icon = item.icon;
@@ -64,13 +65,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-xl border text-[13px] transition-colors ${
+                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-xl border text-[12px] font-medium transition-colors ${
                   active
-                    ? "border-scan/50 bg-ink text-scan"
-                    : "border-transparent text-muted hover:border-edge hover:bg-ink/60 hover:text-paper"
+                    ? "border-scan/25 bg-subtle text-scan"
+                    : "border-transparent text-muted hover:bg-subtle/60 hover:text-paper"
                 }`}
               >
-                <Icon className="h-5 w-5" aria-hidden="true" />
+                <Icon className="h-[19px] w-[19px]" aria-hidden="true" />
                 <span className="truncate px-1 leading-tight">{t(lang, item.labelKey)}</span>
               </Link>
             );
@@ -79,35 +80,38 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <Link
           href="/privacy"
-          className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-xl border text-[13px] transition-colors ${
+          className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-xl border text-[12px] font-medium transition-colors ${
             isPrivacy
-              ? "border-scan/50 bg-ink text-scan"
-              : "border-transparent text-muted hover:border-edge hover:bg-ink/60 hover:text-paper"
+              ? "border-scan/25 bg-subtle text-scan"
+              : "border-transparent text-muted hover:bg-subtle/60 hover:text-paper"
           }`}
         >
-          <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          <ShieldCheck className="h-[19px] w-[19px]" aria-hidden="true" />
           <span className="truncate px-1 leading-tight">{t(lang, "navPrivacy")}</span>
         </Link>
       </aside>
 
       {/* Main column */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[88px]">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-edge bg-ink/95 px-4 backdrop-blur lg:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-edge bg-ink/90 px-4 backdrop-blur-md lg:px-8">
           <Link
             href="/"
-            className="flex min-h-[44px] items-center gap-2.5 font-display text-[18px] font-semibold tracking-tight text-paper"
+            className="flex min-h-[44px] items-center"
+            aria-label={t(lang, "brand")}
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-edge bg-film text-scan lg:hidden">
-              <ScanLine className="h-4 w-4" aria-hidden="true" />
+            <span className="lg:hidden">
+              <PaisaPilotLogo size={32} compact />
             </span>
-            <span>{t(lang, "brand")}</span>
+            <span className="hidden lg:inline-flex">
+              <PaisaPilotLogo size={32} />
+            </span>
           </Link>
 
           <div className="flex items-center gap-2">
             <div
               role="group"
               aria-label="Language"
-              className="flex items-center rounded-xl border border-edge bg-film p-0.5"
+              className="flex items-center rounded-xl border border-edge bg-subtle p-0.5"
             >
               {LANG_OPTIONS.map((opt) => {
                 const selected = lang === opt.code;
@@ -117,9 +121,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                     type="button"
                     onClick={() => setLang(opt.code)}
                     aria-pressed={selected}
-                    className={`min-h-[36px] min-w-[40px] rounded-[10px] px-2.5 text-[13px] font-medium transition-colors ${
+                    className={`min-h-[34px] min-w-[38px] rounded-[9px] px-2.5 text-[12px] font-medium transition-all ${
                       selected
-                        ? "bg-ink text-scan"
+                        ? "bg-film text-paper shadow-xs"
                         : "text-muted hover:text-paper"
                     }`}
                   >
@@ -131,9 +135,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
             <Link
               href="/privacy"
-              className={`flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-[13px] transition-colors lg:hidden ${
+              className={`flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-[13px] font-medium transition-colors lg:hidden ${
                 isPrivacy
-                  ? "border-scan/50 bg-film text-scan"
+                  ? "border-scan/30 bg-film text-scan shadow-xs"
                   : "border-edge bg-film text-muted hover:text-paper"
               }`}
               aria-label={t(lang, "navPrivacy")}
@@ -146,12 +150,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <HealthBanner />
 
-        <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-24 pt-6 lg:px-8 lg:pb-12 lg:pt-8">
+        <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 pb-24 pt-6 lg:px-8 lg:pb-14 lg:pt-8">
           {children}
         </main>
 
-        <footer className="hidden border-t border-edge px-8 py-4 text-[13px] text-muted lg:flex lg:items-center lg:justify-between">
-          <span>{t(lang, "educationNote")}</span>
+        <footer className="hidden border-t border-edge bg-film/60 px-8 py-4 text-[13px] text-muted lg:flex lg:items-center lg:justify-between">
+          <span className="font-medium text-paper">{t(lang, "educationNote")}</span>
           <span>{t(lang, "disclosure")}</span>
         </footer>
       </div>
@@ -159,7 +163,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile bottom bar */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-edge bg-film/95 px-2 py-1.5 backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-edge bg-film/95 px-2 py-1.5 backdrop-blur-md lg:hidden"
       >
         {navItems.map((item) => {
           const active = item.match(pathname);
@@ -168,11 +172,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex min-h-[48px] min-w-[64px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 text-[13px] transition-colors ${
-                active ? "bg-ink text-scan" : "text-muted hover:text-paper"
+              className={`flex min-h-[48px] min-w-[60px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1.5 text-[12px] font-medium transition-colors ${
+                active ? "bg-subtle text-scan" : "text-muted hover:text-paper"
               }`}
             >
-              <Icon className="h-5 w-5" aria-hidden="true" />
+              <Icon className="h-[19px] w-[19px]" aria-hidden="true" />
               <span className="truncate leading-none">{t(lang, item.labelKey)}</span>
             </Link>
           );

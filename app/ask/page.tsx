@@ -419,7 +419,7 @@ export default function AskPage() {
         <div
           role="group"
           aria-label="Answer language"
-          className="flex self-start rounded-xl border border-edge bg-film p-0.5"
+          className="flex self-start rounded-xl border border-edge bg-subtle p-0.5"
         >
           {LANG_OPTIONS.map((opt) => (
             <button
@@ -427,8 +427,8 @@ export default function AskPage() {
               type="button"
               onClick={() => setLang(opt.code)}
               aria-pressed={lang === opt.code}
-              className={`min-h-[38px] rounded-[10px] px-3 text-[13px] font-medium transition-colors ${
-                lang === opt.code ? "bg-ink text-scan" : "text-muted hover:text-paper"
+              className={`min-h-[36px] rounded-[9px] px-3 text-[13px] font-medium transition-all ${
+                lang === opt.code ? "bg-film text-paper shadow-xs" : "text-muted hover:text-paper"
               }`}
             >
               {opt.label}
@@ -482,12 +482,12 @@ export default function AskPage() {
       )}
 
       {/* Voice mic hero */}
-      <section className="flex flex-col items-center rounded-2xl border border-edge bg-film p-6 text-center">
+      <section className="flex flex-col items-center rounded-2xl border border-edge bg-film p-6 text-center shadow-xs">
         <div className="relative flex h-24 w-24 items-center justify-center">
           {recording && (
             <span
               aria-hidden="true"
-              className="absolute inset-0 rounded-full border-2 border-scan/60 bg-scan/10 transition-transform duration-100"
+              className="absolute inset-0 rounded-full border-2 border-scan/40 bg-scan/10 transition-transform duration-100"
               style={{ transform: `scale(${ringScale})` }}
             />
           )}
@@ -496,10 +496,10 @@ export default function AskPage() {
             onClick={() => (recording ? stopRecording() : void startRecording())}
             disabled={transcribing || sending}
             aria-label={recording ? c.micStop : c.micStart}
-            className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 transition-colors disabled:opacity-50 ${
+            className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 shadow-xs transition-all disabled:opacity-50 ${
               recording
-                ? "border-leak bg-leak text-ink"
-                : "border-scan bg-ink text-scan hover:bg-scan hover:text-ink"
+                ? "border-leak bg-leak text-white"
+                : "border-scan bg-scan text-white hover:opacity-92"
             }`}
           >
             {transcribing ? (
@@ -547,9 +547,9 @@ export default function AskPage() {
             return (
               <article
                 key={msg.id}
-                className={`rounded-2xl border p-4 ${
+                className={`rounded-2xl border p-4 shadow-xs ${
                   isUser
-                    ? "ml-auto max-w-[85%] border-scan/40 bg-ink"
+                    ? "ml-auto max-w-[85%] border-scan/25 bg-subtle"
                     : "mr-auto max-w-[92%] border-edge bg-film"
                 }`}
               >
@@ -635,7 +635,7 @@ export default function AskPage() {
         <button
           type="submit"
           disabled={!input.trim() || sending || transcribing}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-scan px-6 text-[15px] font-semibold text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-scan px-6 text-[15px] font-semibold text-white shadow-xs transition-opacity hover:opacity-92 disabled:opacity-50"
         >
           {sending ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

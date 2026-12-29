@@ -34,7 +34,6 @@ export function SafeTradingView({ symbol }: { symbol: string }) {
 
     const handleScriptError = () => setHidden(true);
     const timer = setTimeout(() => {
-      // If TradingView failed to inject an iframe (e.g. blocked/offline), hide the empty widget box.
       const iframe = el.querySelector("iframe");
       if (!iframe) setHidden(true);
     }, 8000);
@@ -51,7 +50,7 @@ export function SafeTradingView({ symbol }: { symbol: string }) {
   return (
     <div
       ref={wrapRef}
-      className="overflow-hidden rounded-xl border border-edge bg-ink p-2"
+      className="overflow-hidden rounded-xl border border-edge bg-[#131722] p-3 text-white shadow-xs"
     >
       <WidgetErrorBoundary onError={() => setHidden(true)}>
         <TradingViewMini symbol={symbol} />

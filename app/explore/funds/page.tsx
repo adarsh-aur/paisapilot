@@ -46,7 +46,7 @@ type FundDetail = {
   source: string;
 };
 
-const LINE_COLORS = ["#5CE1FF", "#3DDC97", "#FF8F5E"];
+const LINE_COLORS = ["#115E59", "#15803D", "#C2410C"];
 
 const fmtPct = (v: number | null) =>
   v === null || !Number.isFinite(v) ? "—" : `${v.toFixed(2)}%`;
@@ -194,7 +194,7 @@ export default function FundsPage() {
         <button
           type="submit"
           disabled={searching}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-scan px-6 text-[15px] font-semibold text-ink hover:opacity-90 disabled:opacity-50"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-scan px-6 text-[15px] font-semibold text-white shadow-xs hover:opacity-92 disabled:opacity-50"
         >
           {searching ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -343,15 +343,15 @@ export default function FundsPage() {
                   Past returns do not predict future returns. Source: MFAPI.in (AMFI NAV data)
                 </p>
               </div>
-              <div className="flex rounded-xl border border-edge bg-ink p-0.5">
+              <div className="flex rounded-xl border border-edge bg-subtle p-0.5">
                 {([1, 3, 5] as const).map((yr) => (
                   <button
                     key={yr}
                     type="button"
                     onClick={() => setHorizonYears(yr)}
                     aria-pressed={horizonYears === yr}
-                    className={`min-h-[34px] rounded-[10px] px-3 text-[13px] font-medium ${
-                      horizonYears === yr ? "bg-film text-scan" : "text-muted hover:text-paper"
+                    className={`min-h-[34px] rounded-[9px] px-3 text-[13px] font-medium ${
+                      horizonYears === yr ? "bg-film text-paper shadow-xs" : "text-muted hover:text-paper"
                     }`}
                   >
                     {yr}Y
@@ -363,25 +363,25 @@ export default function FundsPage() {
             <div className="mt-4 h-[280px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
-                  <CartesianGrid stroke="#24304D" vertical={false} />
+                  <CartesianGrid stroke="#E5E0D5" vertical={false} />
                   <XAxis
                     dataKey="date"
-                    tick={{ fill: "#93A0BC", fontSize: 12 }}
-                    axisLine={{ stroke: "#24304D" }}
+                    tick={{ fill: "#5C626E", fontSize: 12 }}
+                    axisLine={{ stroke: "#E5E0D5" }}
                     minTickGap={32}
                   />
                   <YAxis
-                    tick={{ fill: "#93A0BC", fontSize: 12 }}
-                    axisLine={{ stroke: "#24304D" }}
+                    tick={{ fill: "#5C626E", fontSize: 12 }}
+                    axisLine={{ stroke: "#E5E0D5" }}
                     domain={["auto", "auto"]}
                     width={54}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0A1020",
-                      borderColor: "#24304D",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E5E0D5",
                       borderRadius: "12px",
-                      color: "#EDF2FA",
+                      color: "#17191C",
                     }}
                   />
                   {selected.map((f, idx) => (

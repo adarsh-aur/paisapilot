@@ -43,7 +43,7 @@ export default function MoneyReportPage() {
         </p>
         <Link
           href="/money"
-          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-scan px-5 text-[14px] font-semibold text-ink"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-scan px-5 text-[14px] font-semibold text-white"
         >
           Back to Money
         </Link>
@@ -64,7 +64,7 @@ export default function MoneyReportPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-scan px-5 text-[14px] font-semibold text-ink hover:opacity-90"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-scan px-5 text-[14px] font-semibold text-white shadow-xs hover:opacity-92"
         >
           <Printer className="h-4 w-4" aria-hidden="true" />
           <span>Print / Save as PDF</span>

@@ -26,7 +26,7 @@ export function ExploreTabs() {
     <div
       role="tablist"
       aria-label="Explore sections"
-      className="flex flex-wrap gap-2 border-b border-edge pb-4"
+      className="inline-flex flex-wrap gap-1 rounded-2xl border border-edge bg-subtle p-1"
     >
       {tabs.map((tab) => {
         const active = pathname.startsWith(tab.href);
@@ -36,10 +36,10 @@ export function ExploreTabs() {
             href={tab.href}
             role="tab"
             aria-selected={active}
-            className={`inline-flex min-h-[40px] items-center rounded-xl border px-4 text-[14px] font-medium transition-colors ${
+            className={`inline-flex min-h-[38px] items-center rounded-xl px-4 text-[14px] font-medium transition-all ${
               active
-                ? "border-scan/60 bg-film text-scan"
-                : "border-edge bg-ink text-muted hover:border-scan/40 hover:text-paper"
+                ? "bg-film text-paper shadow-xs"
+                : "text-muted hover:text-paper"
             }`}
           >
             {tab.label}

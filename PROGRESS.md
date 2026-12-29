@@ -1,15 +1,15 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: Post-Phase 4 enhancements (done — ready for user check)
+- Current phase: UI refinement complete (ready for final Section 8 verification / README)
 - Done:
-  - Phase 0–4 complete (X-Ray, Money, Ask with voice/TTS/evidence, Privacy, Funds, FDs, Bridge, IPOs, Stocks).
-  - Insights & reporting:
-    - Added `lib/insights.ts` (deterministic, integer paise): `daysInMonth`, `monthStory`, `moneyMetrics`, `budgetStatus`, `worthChecking`, `upcomingBills`, `monthEndEstimate`.
-    - Added `tests/insights.test.ts` (7 unit tests) and added it to `package.json` `test` script (now 19/19 unit tests + DB row-isolation and quota checks).
-    - Added `components/MoneyInsights.tsx` (English, Hindi, Bengali) mounted at the top of `/money`: "Where did my money go" story, savings rate, avg daily spend, MoM category change, localStorage monthly budgets (80% warning, 100% over, projected overrun), "Worth checking" review items (duplicates, bank charges, spikes — never worded as fraud), upcoming bills with price changes, and labelled month-end balance estimate.
-    - Added printable report route `app/money/report/page.tsx` with `@media print` styles in `app/globals.css`.
-    - Cleared `BUDGETS_STORAGE_KEY` in `StatementProvider.clearAllData()` on Privacy "Delete all my data".
-    - Added TradingView symbol mappings for `hdfc`/`hdfcbank` → `BSE:HDFCBANK`, `wipro` → `BSE:WIPRO`, `hcl`/`hcltech` → `BSE:HCLTECH` in `app/explore/stocks/page.tsx`.
-- Next: Section 8 verification (secret scan, Playwright E2E, live tests, README).
+  - Phase 0–4 + deterministic Money insights & printable report complete.
+  - UI Refinement (UXDA Light Bank editorial direction):
+    - Established warm Light Bank palette (`#F7F5F0` canvas, `#FFFFFF` cards, `#EFECE4` stone surfaces, `#17191C` charcoal ink, `#115E59` deep teal, `#15803D` forest green, `#C2410C` terracotta, `#B45309` ochre) in `app/globals.css`.
+    - Created original SVG logo (`components/PaisaPilotLogo.tsx`) of a rupee coin crossed by a glowing scan line + "PaisaPilot" wordmark, plus `app/icon.svg` favicon and `app/opengraph-image.tsx` social preview.
+    - Added `components/CategoryBadge.tsx` (coloured `lucide-react` icons for all 18 transaction categories) and `components/Skeleton.tsx`.
+    - Redesigned `app/page.tsx` with animated scanned statement hero, 3-step "Upload, Verify, Ask", live deterministic feature previews, 3-language example questions, all 5 Sarvam AI products, privacy section, and educational footer.
+    - Refined `AppShell`, `HealthBanner`, `ExploreTabs`, `SafeTradingView`, `X-Ray`, `Money`, `MoneyInsights`, `Money Report`, `Ask`, `Privacy`, `Bridge`, `Funds`, `FDs`, `IPOs`, and `Stocks`.
+    - Verified Sarvam AI multilingual voice integration (`saaras:v4` STT, `bulbul:v4-flash` TTS, `sarvam-105b` Chat) is already wired in `/ask` and `/api/voice/*` with no duplication needed.
+    - Captured and inspected 22 screenshots across all 11 routes at 1440×900 desktop and 390×844 mobile (`overflow=false` on all 22, 0 page errors) and fixed two mobile wrapping details.
+- Next: Final Section 8 verification (secret scan, Playwright E2E, live tests, README).
 - Problems / decisions:
-  - `data/research.json` currently contains `tcs`, `infosys`, `reliance`; the new stock ID mappings are ready as soon as those entries are added to `data/research.json`.
   - `next build` requires network access for `next/font/google`; `typecheck` and `test` pass offline.

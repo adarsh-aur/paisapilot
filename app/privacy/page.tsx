@@ -125,7 +125,7 @@ export default function PrivacyPage() {
                 setConfirming(true);
                 setDeletedOk(false);
               }}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-leak/60 bg-ink px-5 text-[14px] font-medium text-leak transition-colors hover:bg-leak hover:text-ink"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-5 text-[14px] font-medium text-leak transition-colors hover:bg-leak hover:text-white"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               <span>Delete all my data</span>
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
                 type="button"
                 disabled={deleting}
                 onClick={() => void handleDeleteAll()}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-leak px-5 text-[14px] font-semibold text-ink hover:opacity-90 disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-leak px-5 text-[14px] font-semibold text-white hover:opacity-92 disabled:opacity-50"
               >
                 {deleting ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -149,7 +149,7 @@ export default function PrivacyPage() {
                 type="button"
                 disabled={deleting}
                 onClick={() => setConfirming(false)}
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-edge bg-ink px-5 text-[14px] text-paper hover:border-scan/60 disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-edge bg-ink px-5 text-[14px] text-paper hover:border-scan/50 disabled:opacity-50"
               >
                 Cancel
               </button>

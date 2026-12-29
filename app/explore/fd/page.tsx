@@ -101,14 +101,14 @@ export default function FdPage() {
         <div
           role="group"
           aria-label="Customer type"
-          className="flex self-start rounded-xl border border-edge bg-film p-0.5"
+          className="flex self-start rounded-xl border border-edge bg-subtle p-0.5"
         >
           <button
             type="button"
             onClick={() => setCustomerType("general")}
             aria-pressed={customerType === "general"}
-            className={`min-h-[38px] rounded-[10px] px-3.5 text-[13px] font-medium ${
-              customerType === "general" ? "bg-ink text-scan" : "text-muted hover:text-paper"
+            className={`min-h-[36px] rounded-[9px] px-3.5 text-[13px] font-medium ${
+              customerType === "general" ? "bg-film text-paper shadow-xs" : "text-muted hover:text-paper"
             }`}
           >
             General
@@ -117,8 +117,8 @@ export default function FdPage() {
             type="button"
             onClick={() => setCustomerType("senior")}
             aria-pressed={customerType === "senior"}
-            className={`min-h-[38px] rounded-[10px] px-3.5 text-[13px] font-medium ${
-              customerType === "senior" ? "bg-ink text-scan" : "text-muted hover:text-paper"
+            className={`min-h-[36px] rounded-[9px] px-3.5 text-[13px] font-medium ${
+              customerType === "senior" ? "bg-film text-paper shadow-xs" : "text-muted hover:text-paper"
             }`}
           >
             Senior citizen
@@ -159,7 +159,7 @@ export default function FdPage() {
                       type="button"
                       onClick={() => setSelectedIdx(idx)}
                       className={`flex min-h-[44px] w-full items-center justify-between px-3.5 py-2 text-left transition-colors ${
-                        isPicked ? "bg-film text-scan" : "hover:bg-film/60 text-paper"
+                        isPicked ? "bg-subtle font-semibold text-scan" : "hover:bg-subtle/60 text-paper"
                       }`}
                     >
                       <span className="text-[13px]">{tenureLabel(r.tenureMonths)}</span>

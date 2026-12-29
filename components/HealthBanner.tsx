@@ -20,9 +20,7 @@ export function HealthBanner() {
           setHealth(data);
         }
       })
-      .catch(() => {
-        // Keep silent if health probe cannot run.
-      });
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -40,7 +38,7 @@ export function HealthBanner() {
   return (
     <div
       role="status"
-      className="flex items-start gap-2.5 border-b border-edge bg-film px-4 py-2.5 text-[13px] leading-5 text-muted lg:px-8"
+      className="flex items-start gap-2.5 border-b border-edge bg-subtle px-4 py-2.5 text-[13px] leading-5 text-muted lg:px-8"
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-scan" aria-hidden="true" />
       <span>{message}</span>

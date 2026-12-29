@@ -25,13 +25,15 @@ import {
 } from "lucide-react";
 import { useStatement } from "@/components/StatementProvider";
 import { useLang } from "@/components/LanguageProvider";
+import { CategoryIcon } from "@/components/CategoryBadge";
 import { MoneyInsights } from "@/components/MoneyInsights";
+import { CardSkeleton } from "@/components/Skeleton";
 import { byMonth, simulate, summarise } from "@/lib/analytics";
 import { CATEGORIES, type Category } from "@/lib/categories";
 import { inr, toPaise } from "@/lib/money";
 import { t } from "@/lib/i18n";
 
-const CHART_COLORS = ["#5CE1FF", "#3DDC97", "#FF8F5E", "#B7A4FF", "#FFD166", "#93A0BC"];
+const CHART_COLORS = ["#115E59", "#15803D", "#C2410C", "#4F46E5", "#B45309", "#5C626E"];
 const CATEGORY_KEYS = Object.keys(CATEGORIES) as Category[];
 
 export default function MoneyPage() {
@@ -56,7 +58,6 @@ export default function MoneyPage() {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
 
-  // Goal form state
   const [goalName, setGoalName] = useState("");
   const [goalTarget, setGoalTarget] = useState("");
   const [goalSaved, setGoalSaved] = useState("");
@@ -120,28 +121,32 @@ export default function MoneyPage() {
     setGoalDate("");
   };
 
+  if (loading && !hasData) {
+    return <CardSkeleton rows={5} />;
+  }
+
   if (!hasData) {
     return (
-      <section className="rounded-2xl border border-edge bg-film p-8 text-center sm:p-12">
-        <h1 className="font-display text-[28px] font-semibold text-paper sm:text-[40px]">
+      <section className="rounded-2xl border border-edge bg-film p-8 text-center shadow-xs sm:p-12">
+        <h1 className="font-display text-[28px] font-semibold text-paper sm:text-[38px]">
           {t(lang, "moneyTitle")}
         </h1>
         <p className="mx-auto mt-2 max-w-lg text-[15px] leading-6 text-muted">
-          Load a statement or try the synthetic sample first to see your surplus, category breakdown, and savings simulator.
+          Load a statement or try the synthetic sample first to see your surplus, category breakdown, budgets, and savings simulator.
         </p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             type="button"
             onClick={() => void loadSample()}
             disabled={loading}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-scan px-5 text-[14px] font-semibold text-ink hover:opacity-90 disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-scan px-5 text-[14px] font-semibold text-white hover:opacity-92 disabled:opacity-50"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>{t(lang, "trySample")}</span>
           </button>
           <Link
             href="/xray"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-edge bg-ink px-5 text-[14px] font-medium text-paper hover:border-scan/60"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-edge bg-ink px-5 text-[14px] font-medium text-paper hover:border-scan/50"
           >
             <span>Go to X-Ray</span>
             <ArrowRight className="h-4 w-4 text-scan" aria-hidden="true" />
@@ -153,10 +158,9 @@ export default function MoneyPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-[28px] font-semibold tracking-tight text-paper sm:text-[40px]">
+          <h1 className="font-display text-[28px] font-semibold tracking-tight text-paper sm:text-[38px]">
             {t(lang, "moneyTitle")}
           </h1>
           <p className="text-[14px] text-muted">
@@ -166,7 +170,7 @@ export default function MoneyPage() {
         </div>
         <Link
           href="/xray"
-          className="inline-flex min-h-[40px] items-center gap-1.5 self-start rounded-xl border border-edge bg-film px-3.5 text-[13px] text-muted hover:border-scan/60 hover:text-paper"
+          className="inline-flex min-h-[40px] items-center gap-1.5 self-start rounded-xl border border-edge bg-film px-3.5 text-[13px] font-medium text-muted shadow-xs hover:border-scan/50 hover:text-paper"
         >
           <span>Back to X-Ray</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -176,7 +180,7 @@ export default function MoneyPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-start justify-between gap-3 rounded-2xl border border-leak/50 bg-film p-4 text-[14px] text-paper"
+          className="flex items-start justify-between gap-3 rounded-2xl border border-orange-200 bg-orange-50 p-4 text-[14px] text-paper"
         >
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-leak" aria-hidden="true" />
@@ -186,7 +190,7 @@ export default function MoneyPage() {
             type="button"
             onClick={clearError}
             aria-label="Dismiss error"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-ink hover:text-paper"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-film hover:text-paper"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -196,7 +200,7 @@ export default function MoneyPage() {
       {localOnlyMode && (
         <div
           role="status"
-          className="rounded-xl border border-edge bg-film px-4 py-2.5 text-[13px] text-muted"
+          className="rounded-xl border border-edge bg-subtle px-4 py-2.5 text-[13px] text-muted"
         >
           Viewing sample data in this browser (database is not connected yet). Edits persist in this browser only.
         </div>
@@ -206,12 +210,12 @@ export default function MoneyPage() {
 
       {/* Big surplus hero + stats */}
       <section className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-2xl border border-edge bg-film p-6 lg:col-span-5">
+        <div className="rounded-2xl border border-edge bg-film p-6 shadow-xs lg:col-span-5">
           <p className="text-[13px] font-medium text-muted">
             Total surplus ({monthsCount} {monthsCount === 1 ? "month" : "months"})
           </p>
           <p
-            className={`mt-2 font-mono text-[40px] font-semibold leading-none tracking-tight tabular-nums sm:text-[48px] ${
+            className={`mt-2 font-mono text-[40px] font-semibold leading-none tracking-tight tabular-nums sm:text-[46px] ${
               summary.surplus >= 0 ? "text-clear" : "text-leak"
             }`}
           >
@@ -219,7 +223,7 @@ export default function MoneyPage() {
           </p>
           <p className="mt-3 text-[13px] text-muted">
             About{" "}
-            <span className="font-mono text-paper tabular-nums">
+            <span className="font-mono font-medium text-paper tabular-nums">
               {inr(Math.round(summary.surplus / monthsCount))}
             </span>{" "}
             per month after spending and investments.
@@ -227,25 +231,25 @@ export default function MoneyPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:col-span-7">
-          <div className="rounded-2xl border border-edge bg-film p-4">
+          <div className="rounded-2xl border border-edge bg-film p-4 shadow-xs">
             <p className="text-[13px] text-muted">Income</p>
             <p className="mt-1 font-mono text-[22px] font-semibold text-clear tabular-nums sm:text-[24px]">
               {inr(summary.income)}
             </p>
           </div>
-          <div className="rounded-2xl border border-edge bg-film p-4">
+          <div className="rounded-2xl border border-edge bg-film p-4 shadow-xs">
             <p className="text-[13px] text-muted">Spending</p>
             <p className="mt-1 font-mono text-[22px] font-semibold text-leak tabular-nums sm:text-[24px]">
               {inr(summary.spend)}
             </p>
           </div>
-          <div className="rounded-2xl border border-edge bg-film p-4">
+          <div className="rounded-2xl border border-edge bg-film p-4 shadow-xs">
             <p className="text-[13px] text-muted">Invested</p>
             <p className="mt-1 font-mono text-[22px] font-semibold text-scan tabular-nums sm:text-[24px]">
               {inr(summary.invested)}
             </p>
           </div>
-          <div className="rounded-2xl border border-edge bg-film p-4">
+          <div className="rounded-2xl border border-edge bg-film p-4 shadow-xs">
             <p className="text-[13px] text-muted">Refunds (reduce spend)</p>
             <p className="mt-1 font-mono text-[22px] font-semibold text-paper tabular-nums sm:text-[24px]">
               {inr(summary.refunds)}
@@ -256,7 +260,7 @@ export default function MoneyPage() {
 
       {/* Charts */}
       <section className="grid gap-6 lg:grid-cols-2">
-        <div className="min-w-0 rounded-2xl border border-edge bg-film p-5">
+        <div className="min-w-0 rounded-2xl border border-edge bg-film p-5 shadow-xs">
           <h2 className="font-display text-[18px] font-semibold text-paper">
             Spending by category
           </h2>
@@ -269,22 +273,22 @@ export default function MoneyPage() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={categoryData.slice(0, 8)} layout="vertical" margin={{ left: 10, right: 16, top: 4, bottom: 4 }}>
-                  <CartesianGrid stroke="#24304D" horizontal={false} />
-                  <XAxis type="number" tick={{ fill: "#93A0BC", fontSize: 12 }} axisLine={{ stroke: "#24304D" }} />
+                  <CartesianGrid stroke="#E5E0D5" horizontal={false} />
+                  <XAxis type="number" tick={{ fill: "#5C626E", fontSize: 12 }} axisLine={{ stroke: "#E5E0D5" }} />
                   <YAxis
                     type="category"
                     dataKey="label"
                     width={92}
-                    tick={{ fill: "#EDF2FA", fontSize: 12 }}
-                    axisLine={{ stroke: "#24304D" }}
+                    tick={{ fill: "#17191C", fontSize: 12 }}
+                    axisLine={{ stroke: "#E5E0D5" }}
                   />
                   <Tooltip
                     formatter={(val) => [`₹${Number(val).toLocaleString("en-IN")}`, "Spent"]}
                     contentStyle={{
-                      backgroundColor: "#0A1020",
-                      borderColor: "#24304D",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E5E0D5",
                       borderRadius: "12px",
-                      color: "#EDF2FA",
+                      color: "#17191C",
                     }}
                   />
                   <Bar dataKey="rupees" radius={[0, 6, 6, 0]}>
@@ -298,7 +302,7 @@ export default function MoneyPage() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-edge bg-film p-5">
+        <div className="min-w-0 rounded-2xl border border-edge bg-film p-5 shadow-xs">
           <h2 className="font-display text-[18px] font-semibold text-paper">
             Monthly trend
           </h2>
@@ -308,22 +312,22 @@ export default function MoneyPage() {
           <div className="mt-4 h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyChartData} margin={{ left: 0, right: 10, top: 8, bottom: 4 }}>
-                <CartesianGrid stroke="#24304D" vertical={false} />
-                <XAxis dataKey="month" tick={{ fill: "#EDF2FA", fontSize: 12 }} axisLine={{ stroke: "#24304D" }} />
-                <YAxis tick={{ fill: "#93A0BC", fontSize: 12 }} axisLine={{ stroke: "#24304D" }} width={58} />
+                <CartesianGrid stroke="#E5E0D5" vertical={false} />
+                <XAxis dataKey="month" tick={{ fill: "#17191C", fontSize: 12 }} axisLine={{ stroke: "#E5E0D5" }} />
+                <YAxis tick={{ fill: "#5C626E", fontSize: 12 }} axisLine={{ stroke: "#E5E0D5" }} width={58} />
                 <Tooltip
                   formatter={(val) => [`₹${Number(val).toLocaleString("en-IN")}`, ""]}
                   contentStyle={{
-                    backgroundColor: "#0A1020",
-                    borderColor: "#24304D",
+                    backgroundColor: "#FFFFFF",
+                    borderColor: "#E5E0D5",
                     borderRadius: "12px",
-                    color: "#EDF2FA",
+                    color: "#17191C",
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: "12px", color: "#93A0BC" }} />
-                <Bar dataKey="Income" fill="#3DDC97" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Spend" fill="#FF8F5E" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Invested" fill="#5CE1FF" radius={[4, 4, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: "12px", color: "#5C626E" }} />
+                <Bar dataKey="Income" fill="#15803D" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Spend" fill="#C2410C" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Invested" fill="#115E59" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -332,7 +336,7 @@ export default function MoneyPage() {
 
       {/* Simulator + Goals */}
       <section className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-edge bg-film p-5 lg:col-span-6">
+        <div className="rounded-2xl border border-edge bg-film p-5 shadow-xs lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-[18px] font-semibold text-paper">
@@ -342,15 +346,15 @@ export default function MoneyPage() {
                 Slide how much less you might spend each month.
               </p>
             </div>
-            <div className="flex rounded-xl border border-edge bg-ink p-0.5">
+            <div className="flex rounded-xl border border-edge bg-subtle p-0.5">
               {[3, 6, 12].map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setSimMonths(m)}
                   aria-pressed={simMonths === m}
-                  className={`min-h-[34px] rounded-[10px] px-2.5 text-[13px] font-medium ${
-                    simMonths === m ? "bg-film text-scan" : "text-muted hover:text-paper"
+                  className={`min-h-[34px] rounded-[9px] px-2.5 text-[13px] font-medium ${
+                    simMonths === m ? "bg-film text-paper shadow-xs" : "text-muted hover:text-paper"
                   }`}
                 >
                   {m}m
@@ -359,13 +363,13 @@ export default function MoneyPage() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border border-clear/40 bg-ink p-4">
+          <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
             <p className="text-[13px] text-muted">Saved in {simMonths} months</p>
             <p className="mt-1 font-mono text-[32px] font-semibold text-clear tabular-nums">
               {inr(simResult.totalPaise)}
             </p>
             <p className="mt-1 text-[13px] text-muted">
-              <span className="font-mono text-paper tabular-nums">{inr(simResult.monthlyPaise)}</span> / month
+              <span className="font-mono font-medium text-paper tabular-nums">{inr(simResult.monthlyPaise)}</span> / month
             </p>
           </div>
 
@@ -380,7 +384,7 @@ export default function MoneyPage() {
                     <label htmlFor={`sim-${c.key}`} className="font-medium capitalize text-paper">
                       {c.label}
                     </label>
-                    <span className="font-mono text-scan tabular-nums">
+                    <span className="font-mono font-medium text-scan tabular-nums">
                       -{inr(currentPaise)} / mo
                     </span>
                   </div>
@@ -397,7 +401,7 @@ export default function MoneyPage() {
                         [c.key]: Number(e.target.value) * 100,
                       }))
                     }
-                    className="h-2 w-full cursor-pointer accent-[#5CE1FF]"
+                    className="h-2 w-full cursor-pointer accent-[#115E59]"
                   />
                 </div>
               );
@@ -406,7 +410,7 @@ export default function MoneyPage() {
         </div>
 
         {/* Goals */}
-        <div className="rounded-2xl border border-edge bg-film p-5 lg:col-span-6">
+        <div className="rounded-2xl border border-edge bg-film p-5 shadow-xs lg:col-span-6">
           <div className="flex items-center gap-2">
             <Target className="h-5 w-5 text-scan" aria-hidden="true" />
             <h2 className="font-display text-[18px] font-semibold text-paper">Goals</h2>
@@ -453,7 +457,7 @@ export default function MoneyPage() {
             />
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-scan px-4 text-[14px] font-semibold text-ink hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-scan px-4 text-[14px] font-semibold text-white hover:opacity-92"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Add goal</span>
@@ -462,14 +466,14 @@ export default function MoneyPage() {
 
           <div className="mt-4 space-y-3">
             {goals.length === 0 ? (
-              <p className="rounded-xl border border-edge bg-ink p-4 text-[13px] text-muted">
+              <p className="rounded-xl bg-subtle/60 p-4 text-[13px] text-muted">
                 No goals saved yet. Add one above to track your progress.
               </p>
             ) : (
               goals.map((g) => {
                 const pct = Math.min(100, Math.round((g.saved_paise / Math.max(1, g.target_paise)) * 100));
                 return (
-                  <div key={g.id} className="rounded-xl border border-edge bg-ink p-3.5">
+                  <div key={g.id} className="rounded-xl border border-edge bg-ink/60 p-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-[15px] font-medium text-paper">{g.name}</p>
@@ -487,7 +491,7 @@ export default function MoneyPage() {
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
-                    <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-film">
+                    <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-subtle">
                       <div
                         className="h-full rounded-full bg-clear transition-all"
                         style={{ width: `${pct}%` }}
@@ -497,7 +501,7 @@ export default function MoneyPage() {
                       <button
                         type="button"
                         onClick={() => void updateGoalSaved(g.id, g.saved_paise + 1000_00)}
-                        className="min-h-[36px] rounded-lg border border-edge bg-film px-3 text-[13px] font-medium text-scan hover:border-scan/60"
+                        className="min-h-[36px] rounded-lg border border-edge bg-film px-3 text-[13px] font-medium text-scan hover:border-scan/50"
                       >
                         + ₹1,000
                       </button>
@@ -510,8 +514,8 @@ export default function MoneyPage() {
         </div>
       </section>
 
-      {/* Transactions list with editable category */}
-      <section className="rounded-2xl border border-edge bg-film p-5">
+      {/* Transactions list with category icons & inline editing */}
+      <section className="rounded-2xl border border-edge bg-film p-5 shadow-xs">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-display text-[18px] font-semibold text-paper">
@@ -548,7 +552,7 @@ export default function MoneyPage() {
           </div>
         </div>
 
-        <div className="mt-4 divide-y divide-edge overflow-hidden rounded-xl border border-edge bg-ink">
+        <div className="mt-4 divide-y divide-edge overflow-hidden rounded-xl border border-edge bg-film">
           {filteredTxns.length === 0 ? (
             <p className="p-6 text-center text-[14px] text-muted">
               No transactions match your filter.
@@ -562,14 +566,17 @@ export default function MoneyPage() {
                   key={row.row_no}
                   className="flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] font-medium text-paper">
-                      {row.description}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[13px] text-muted tabular-nums">
-                      #{row.row_no} · {row.txn_date}
-                      {row.category_source === "user" ? " · edited" : ""}
-                    </p>
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <CategoryIcon category={row.category} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[14px] font-medium text-paper">
+                        {row.description}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[12px] text-muted tabular-nums">
+                        #{row.row_no} · {row.txn_date}
+                        {row.category_source === "user" ? " · edited" : ""}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center justify-between gap-3 sm:justify-end">
@@ -577,7 +584,7 @@ export default function MoneyPage() {
                       value={row.category}
                       onChange={(e) => void updateTxnCategory(row.row_no, e.target.value as Category)}
                       aria-label={`Category for ${row.description}`}
-                      className="min-h-[40px] max-w-[200px] rounded-lg border border-edge bg-film px-2.5 text-[13px] text-paper"
+                      className="min-h-[38px] max-w-[200px] rounded-lg border border-edge bg-ink px-2.5 text-[13px] text-paper"
                     >
                       {CATEGORY_KEYS.map((key) => (
                         <option key={key} value={key}>
@@ -586,7 +593,7 @@ export default function MoneyPage() {
                       ))}
                     </select>
                     <span
-                      className={`min-w-[88px] text-right font-mono text-[14px] font-medium tabular-nums ${
+                      className={`min-w-[88px] text-right font-mono text-[14px] font-semibold tabular-nums ${
                         isCredit ? "text-clear" : "text-paper"
                       }`}
                     >
