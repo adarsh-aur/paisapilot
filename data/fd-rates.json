@@ -1,1 +1,17 @@
-{"verifiedOn":null,"note":"Fill from official bank pages before showing.","banks":[]}
+{
+  "verifiedOn": "2026-12-29",
+  "banks": [
+    {"name": "State Bank of India", "sourceUrl": "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits", "effectiveDate": "2026-12-15", "tenureMonths": 12, "general": 6.50, "senior": 7.00},
+    {"name": "State Bank of India", "sourceUrl": "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits", "effectiveDate": "2026-12-15", "tenureMonths": 24, "general": 6.65, "senior": 7.15},
+    {"name": "State Bank of India", "sourceUrl": "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits", "effectiveDate": "2026-12-15", "tenureMonths": 36, "general": 6.30, "senior": 6.80},
+    {"name": "State Bank of India", "sourceUrl": "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits", "effectiveDate": "2026-12-15", "tenureMonths": 60, "general": 6.05, "senior": 7.05},
+    {"name": "HDFC Bank", "sourceUrl": "https://www.hdfc.bank.in/interest-rates", "effectiveDate": "2026-12-16", "tenureMonths": 12, "general": 6.60, "senior": 7.10},
+    {"name": "HDFC Bank", "sourceUrl": "https://www.hdfc.bank.in/interest-rates", "effectiveDate": "2026-12-16", "tenureMonths": 24, "general": 6.75, "senior": 7.25},
+    {"name": "HDFC Bank", "sourceUrl": "https://www.hdfc.bank.in/interest-rates", "effectiveDate": "2026-12-16", "tenureMonths": 36, "general": 6.90, "senior": 7.50},
+    {"name": "HDFC Bank", "sourceUrl": "https://www.hdfc.bank.in/interest-rates", "effectiveDate": "2026-12-16", "tenureMonths": 60, "general": 6.75, "senior": 7.25},
+    {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 12, "general": 6.60, "senior": 7.10},
+    {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 24, "general": 6.65, "senior": 7.15},
+    {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 36, "general": 6.90, "senior": 7.50},
+    {"name": "ICICI Bank", "sourceUrl": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates", "effectiveDate": "2026-12-29", "tenureMonths": 60, "general": 6.75, "senior": 7.25}
+  ]
+}
