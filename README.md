@@ -12,7 +12,7 @@
 
 ## Live Link
 
-- **Live URL:** _Add your Vercel deployment URL here after importing the repository_
+- **Live URL:** https://paisapilot-ebon.vercel.app/
 - **Health Check:** Open `/api/health` on the live URL — both `sarvam` and `database` must return `true`.
 
 ---
