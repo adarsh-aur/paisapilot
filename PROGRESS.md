@@ -1,15 +1,15 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: UI refinement complete (ready for final Section 8 verification / README)
+- Current phase: Freeze & Section 8 Verification Complete
 - Done:
-  - Phase 0–4 + deterministic Money insights & printable report complete.
-  - UI Refinement (UXDA Light Bank editorial direction):
-    - Established warm Light Bank palette (`#F7F5F0` canvas, `#FFFFFF` cards, `#EFECE4` stone surfaces, `#17191C` charcoal ink, `#115E59` deep teal, `#15803D` forest green, `#C2410C` terracotta, `#B45309` ochre) in `app/globals.css`.
-    - Created original SVG logo (`components/PaisaPilotLogo.tsx`) of a rupee coin crossed by a glowing scan line + "PaisaPilot" wordmark, plus `app/icon.svg` favicon and `app/opengraph-image.tsx` social preview.
-    - Added `components/CategoryBadge.tsx` (coloured `lucide-react` icons for all 18 transaction categories) and `components/Skeleton.tsx`.
-    - Redesigned `app/page.tsx` with animated scanned statement hero, 3-step "Upload, Verify, Ask", live deterministic feature previews, 3-language example questions, all 5 Sarvam AI products, privacy section, and educational footer.
-    - Refined `AppShell`, `HealthBanner`, `ExploreTabs`, `SafeTradingView`, `X-Ray`, `Money`, `MoneyInsights`, `Money Report`, `Ask`, `Privacy`, `Bridge`, `Funds`, `FDs`, `IPOs`, and `Stocks`.
-    - Verified Sarvam AI multilingual voice integration (`saaras:v4` STT, `bulbul:v4-flash` TTS, `sarvam-105b` Chat) is already wired in `/ask` and `/api/voice/*` with no duplication needed.
-    - Captured and inspected 22 screenshots across all 11 routes at 1440×900 desktop and 390×844 mobile (`overflow=false` on all 22, 0 page errors) and fixed two mobile wrapping details.
-- Next: Final Section 8 verification (secret scan, Playwright E2E, live tests, README).
+  - Phase 0–4 + Money Insights & Printable Report + UXDA Light Bank UI Refinement complete.
+  - Added `playwright.config.ts` and `tests/e2e/paisapilot.spec.ts` (8 E2E tests across 1440×900 desktop and 390×844 / 360×800 mobile).
+  - Ran Section 8 verification:
+    - `npm run typecheck`, `npm test` (19/19 unit tests + DB RLS & quota checks), `npm run build` — all passed.
+    - Secret scan (`CANARY_SARVAM` / `CANARY_SECRET` in `.next/static` and `git log -p`) — clean (0 matches).
+    - No-keys boot check — `/` loads with `{"sarvam":false,"database":false}`, calm banner visible, sample data reconciles.
+    - Playwright E2E — 8/8 passed on desktop and mobile (sample, CSV, bad CSV, Money insights, budgets, simulator, category edit persistence, printable report, delete all data, all nav routes, 360px no horizontal scroll, zero console/page errors).
+    - Live checks — `sample-statement.pdf` extracted 49 rows & verified; English/Hindi/Bengali chat + guardrails passed; TTS playback passed; CSV prompt injection treated as data; two-browser isolation verified; 0 browser requests to `api.sarvam.ai`.
+- Next: Ready for final submission / Vercel deployment check.
 - Problems / decisions:
-  - `next build` requires network access for `next/font/google`; `typecheck` and `test` pass offline.
+  - In Playwright E2E, `selectOption` on category edit needed to await the Supabase `PATCH /rest/v1/transactions` response before `page.reload()`.
+  - Not tested in automated run: live microphone hardware recording (`MediaRecorder` -> `/api/voice/transcribe`), `npm run ingest` on a real PDF, and live TradingView iframe rendering (third-party widget).
