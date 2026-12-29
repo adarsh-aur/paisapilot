@@ -1,5 +1,84 @@
 {
-  "ipos": [],
+  "ipos": [
+    {
+      "id": "transline",
+      "name": "Transline Technologies",
+      "sourceUrl": "https://www.bseindia.com/corporates/download/348035/IPO%20Open/RHPTRANSLINETECHNOLOGIESLIMITED_20261223224238.pdf",
+      "processedOn": "2026-12-29",
+      "overview": "Transline Technologies Limited, incorporated 2001, is a public limited company offering up to 16.19 million equity shares via a 100% book built IPO. Promoters include Arun Gupta, Amita Gupta, Drishti Gupta, and RKG Enterprises. The offer comprises an offer for sale by selling shareholders.",
+      "points": [
+        {
+          "heading": "Business",
+          "detail": "Company provides video surveillance and biometrics solutions and services.",
+          "page": 3
+        },
+        {
+          "heading": "Offer Size and Structure",
+          "detail": "Up to 16,191,500 equity shares of face value ₹2 offered via 100% book built process. No fresh issue.",
+          "page": 1
+        },
+        {
+          "heading": "Selling Shareholders and Cost",
+          "detail": "Amita Gupta up to 5.5M shares at ₹1.03; RKG Enterprises up to 7.98M shares at ₹2.49; Arun Gupta HUF up to 2.66M shares at ₹0.97; Rahul Jain up to 50K shares at ₹54.00.",
+          "page": 1
+        },
+        {
+          "heading": "Risk - First Offer",
+          "detail": "This is the first public issue; no formal market exists. Floor, cap, and offer prices are not indicative of post-listing market price.",
+          "page": 1
+        },
+        {
+          "heading": "Risk - General",
+          "detail": "Equity investments involve risk of total loss. SEBI has not approved or guaranteed accuracy of the prospectus contents.",
+          "page": 1
+        },
+        {
+          "heading": "Listing and Timeline",
+          "detail": "In-principle approvals from BSE and NSE. Anchor bid Dec 24, 2026; offer opens Dec 28, 2026; closes Dec 30, 2026.",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "shriram",
+      "name": "Shriram Food Industry",
+      "sourceUrl": "https://www.shriramfood.com/wp-content/uploads/2026/12/Shriram-Food-Industry-Limited-RHP.pdf",
+      "processedOn": "2026-12-29",
+      "overview": "Shriram Food Industry Limited, incorporated in 2014, offers up to 26.4 million equity shares via a book-built IPO. Promoters include Anup Ramavtar Goyal, Nitesh Chaudhari, Aman Anup Goyal, Orient Dealtrade and Greta Industries. Shares list on BSE and NSE in December 2026.",
+      "points": [
+        {
+          "heading": "Business and operations",
+          "detail": "Operates rice milling and processing facilities in Nagpur, Maharashtra and Kutch, Gujarat.",
+          "page": 3
+        },
+        {
+          "heading": "Offer size and pricing",
+          "detail": "Fresh issue up to 21.2 million shares; offer for sale up to 5.2 million shares. Face value ₹10 each.",
+          "page": 1
+        },
+        {
+          "heading": "Promoter selling shares",
+          "detail": "Orient Dealtrade may sell up to 500,000 shares at ₹2.86 acquisition cost. Greta Industries may sell up to 4.7 million shares at ₹2.86.",
+          "page": 1
+        },
+        {
+          "heading": "Listing and timeline",
+          "detail": "Proposed listing on BSE and NSE. Bid/offer opens December 28, 2026 and closes December 30, 2026.",
+          "page": 2
+        },
+        {
+          "heading": "First offer risks",
+          "detail": "First public issue with no formal market; offer price not indicative of post-listing market price.",
+          "page": 1
+        },
+        {
+          "heading": "General investment risks",
+          "detail": "Equity investments carry risk of total loss; SEBI has not approved the shares or guaranteed prospectus contents.",
+          "page": 1
+        }
+      ]
+    }
+  ],
   "stocks": [
     {
       "id": "tcs",
@@ -37,6 +116,84 @@
           "heading": "Financial Position",
           "detail": "Net income ₹138,840 million; total assets ₹1,929,220 million; shareholders' funds ₹1,211,260 million as of Sep 30, 2026.",
           "page": 8
+        }
+      ]
+    },
+    {
+      "id": "infosys",
+      "name": "Infosys",
+      "sourceUrl": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/ifrs-inr-press-release.pdf",
+      "processedOn": "2026-12-29",
+      "overview": "Infosys is a global AI-first business consulting and technology services firm delivering transformation via AI strategy, cloud, and domain expertise across 59 countries.",
+      "points": [
+        {
+          "heading": "Q2 Financial Performance",
+          "detail": "Q2 revenues were ₹49,244 crore, up 1.5% YoY and 1.2% QoQ in constant currency; operating margin stable at 21.0%; EPS ₹19.32, up 8.7% YoY.",
+          "page": 1
+        },
+        {
+          "heading": "Large Deal Wins",
+          "detail": "TCV of large deal wins reached $5.2 billion with 62% net new, including a mega deal over $2 billion, reinforcing future growth foundation.",
+          "page": 1
+        },
+        {
+          "heading": "AI Revenue Growth",
+          "detail": "AI revenue constituted 10.5% of total revenue and grew 29% sequentially, driven by differentiated AI strategy and client confidence.",
+          "page": 1
+        },
+        {
+          "heading": "FY 27 Guidance",
+          "detail": "FY 27 revenue growth guidance revised to 1%-2% in constant currency; operating margin guidance retained at 20%-22%.",
+          "page": 1
+        },
+        {
+          "heading": "Balance Sheet and Profitability",
+          "detail": "Total assets were ₹163,480 crore as of Sep 30, 2026; net profit after non-controlling interests was ₹15,592 crore for H1 2026.",
+          "page": 7
+        },
+        {
+          "heading": "Key Risks",
+          "detail": "Risks include execution of business strategy, talent competition, wage increases, hybrid work implementation, economic and geopolitical uncertainties, regulatory changes, AI disruptions, and cybersecurity.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "reliance",
+      "name": "Reliance Industries",
+      "sourceUrl": "https://www.ril.com/sites/default/files/2026-10/30102026_Media%20Release_RIL_Q2_FY2026-27_Financial_and_Operational_Performance.pdf",
+      "processedOn": "2026-12-29",
+      "overview": "Reliance Industries reported record Q2 FY27 revenue of ₹362,268 crore, up 27.8% YoY, with strong O2C and digital services performance. JPL completed India's largest IPO, listing as the second-most valuable company.",
+      "points": [
+        {
+          "heading": "Consolidated Financial Highlights",
+          "detail": "Q2 FY27 gross revenue ₹362,268 crore, up 23.9% YoY EBITDA ₹62,409 crore, PAT ₹29,550 crore up 33.8% YoY. Net debt ₹117,140 crore.",
+          "page": 1
+        },
+        {
+          "heading": "Segment Performance",
+          "detail": "O2C revenue ₹231,601 crore, EBITDA ₹25,203 crore up 67.9% YoY. Digital Services EBITDA ₹22,223 crore up 17.7% YoY.",
+          "page": 2
+        },
+        {
+          "heading": "JPL Results and IPO",
+          "detail": "JPL revenue ₹47,485 crore, EBITDA ₹21,879 crore. Gross proceeds ₹30,188 crore from IPO. 542 million total subscribers.",
+          "page": 5
+        },
+        {
+          "heading": "Retail Segment Metrics",
+          "detail": "RRVL revenue ₹91,716 crore, EBITDA ₹6,228 crore. 19,947 stores, 77.5 million sq.ft area operated.",
+          "page": 9
+        },
+        {
+          "heading": "O2C Operating Environment",
+          "detail": "Crude price up 40.6% YoY, fuel prices up 50-78% YoY. Tight refining margins due to Middle East disruptions.",
+          "page": 14
+        },
+        {
+          "heading": "Oil and Gas Segment",
+          "detail": "Revenue ₹6,020 crore, EBITDA ₹4,901 crore down 2.0% YoY. KGD6 gas production lower, offset by higher condensate prices.",
+          "page": 18
         }
       ]
     }
