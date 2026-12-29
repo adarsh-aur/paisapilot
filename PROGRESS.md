@@ -1,0 +1,18 @@
+# Progress (update after every phase; a new session starts by reading this)
+- Current phase: 0 (done — ready for user check before Phase 1)
+- Done:
+  - Read `AGENTS.md`, `PAISAPILOT_BUILD_SPEC.md`, and `PROGRESS.md`.
+  - Installed `tailwindcss@4`, `@tailwindcss/postcss`, `recharts`, `lucide-react`, `motion`, and dev dependency `@playwright/test`.
+  - Did not add `@supabase/ssr`, middleware, or shadcn.
+  - Added `postcss.config.mjs`, `app/globals.css` (dark "light table" theme tokens), `lib/features.ts` (all P1/P2 flags `false`), `lib/i18n.ts` (`en-IN`, `bn-IN`, `hi-IN`).
+  - Added `components/LanguageProvider.tsx`, `components/HealthBanner.tsx`, `components/AppShell.tsx` (88px left rail on desktop, mobile bottom bar, Privacy link, language switch).
+  - Added `app/layout.tsx` (Google Fonts: Bricolage Grotesque, Noto Sans, Noto Sans Bengali, Noto Sans Devanagari, IBM Plex Mono), landing page `app/page.tsx`, and P0 shell routes `/xray`, `/money`, `/ask`, `/privacy`.
+  - Added MIT `LICENSE`.
+  - Initialized git repository on `main` and connected remote `origin` to `https://github.com/adarsh-aur/paisapilot.git`.
+  - Ran `npm run typecheck`, `npm test` (12 core tests + DB row isolation and quota checks), and `npm run build` — all passed.
+- Next: Phase 1 (X-Ray, sample, CSV, PDF, Money) — awaiting user check.
+- Problems / decisions:
+  - No files in the pre-tested starter (`lib/analytics.ts`, `lib/categories.ts`, `lib/client.ts`, `lib/csv.ts`, `lib/money.ts`, `lib/sample.ts`, `lib/types.ts`, `lib/server/*`, `app/api/*`, `supabase/*`, `scripts/*`, `tests/*`) were modified.
+  - `Explore` and `Bridge` nav items are hidden by `lib/features.ts` until Phase 3/4 so there are no dead links or half-built tabs.
+  - `next build` requires network access to fetch `next/font/google` fonts; all other checks (`typecheck`, `test`) pass offline.
+  - Not yet tested in Phase 0: visual UI in browser, Playwright E2E, live Supabase/Sarvam connections, Vercel deployment.

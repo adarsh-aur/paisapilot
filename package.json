@@ -1,0 +1,41 @@
+{
+  "name": "paisapilot",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/core.test.ts && node tests/db.mjs",
+    "sample": "tsx scripts/make-sample.ts",
+    "ingest": "tsx --env-file=.env.local scripts/ingest.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "papaparse": "5.7.2",
+    "pdf-lib": "1.17.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "sarvamai": "1.1.25",
+    "server-only": "0.0.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22",
+    "@types/papaparse": "^5",
+    "@types/react": "^19",
+    "tsx": "^4",
+    "typescript": "5.9.3"
+  }
+}
