@@ -156,7 +156,7 @@ npx playwright test  # Desktop (1440x900) & Mobile (390x844) E2E suite
   - Live microphone hardware recording (`MediaRecorder` → `/api/voice/transcribe`) in a headless environment.
   - `npm run ingest` against a fresh PDF during the final freeze pass (`data/research.json` was pre-populated).
   - Live TradingView iframe rendering in headless/offline browser checks (`SafeTradingView` hides the frame cleanly when blocked while keeping the company summary).
-
+- **Authentication**: No sign-up needed. Each visitor gets a private anonymous Supabase account, with row-level security keeping data separate. Email or Google login is planned to sync across devices.
 ---
 
 ## License
