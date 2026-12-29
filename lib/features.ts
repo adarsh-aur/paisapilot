@@ -1,7 +1,7 @@
 export const FEATURES = {
-  funds: false,
-  fd: false,
-  bridge: false,
+  funds: true,
+  fd: true,
+  bridge: true,
   ipo: false,
   stocks: false,
 } as const;

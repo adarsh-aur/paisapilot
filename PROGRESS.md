@@ -1,14 +1,17 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: 2 (done — ready for user check before Phase 3)
+- Current phase: 3 (done — ready for user check before Phase 4)
 - Done:
   - Phase 0: Installed packages, Tailwind v4 tokens, dark "light table" shell, `lib/features.ts`, `lib/i18n.ts`, MIT `LICENSE`, git connected to `https://github.com/adarsh-aur/paisapilot.git`.
-  - Phase 1: `StatementProvider`, `CountUpInr`, X-Ray (`/xray` with sample, CSV, PDF, scan sweep, balance stamp, leaks), Money (`/money` with surplus hero, Recharts category & monthly charts, savings simulator, goals, editable categories).
-  - Phase 2:
-    - Added `clearAllData()` to `components/StatementProvider.tsx` (deletes `documents` and `goals` via Supabase RLS with cascade, plus clears local storage and in-memory state).
-    - Built `app/ask/page.tsx`: three-language selector & suggested chips (`en-IN`, `bn-IN`, `hi-IN`), large round mic button with live `AudioContext` level ring, `MediaRecorder` with 28 s auto-stop and track cleanup, `File` named `q` sent to `/api/voice/transcribe` then auto-sent to `/api/chat`, plain-text answer rendering, lazy `/api/voice/speak` **Play / Stop / Replay** audio controls, and slide-over **Evidence drawer** showing the transactions filtered by `evidenceRows`.
-    - Built `app/privacy/page.tsx`: honest Sarvam & Supabase storage disclosure, live document/transaction/goal count, and **Delete all my data** with inline confirmation.
-    - All pre-tested starter files left untouched. `.env.local` never opened.
-- Next: Phase 3 (Funds, FD, Bridge) — awaiting user check.
+  - Phase 1: `StatementProvider`, `CountUpInr`, X-Ray (`/xray`), Money (`/money`).
+  - Phase 2: Ask (`/ask` with 3 languages, voice mic, TTS Play/Stop/Replay, Evidence drawer), Privacy (`/privacy` with Delete all my data).
+  - Phase 3:
+    - Added `components/ExploreTabs.tsx` driven by `lib/features.ts`.
+    - Built `app/explore/funds/page.tsx`: MFAPI search via `/api/funds`, up to 3-fund comparison, Recharts NAV / indexed-100 chart (1Y/3Y/5Y), 1/3/5-year CAGR, source & date labels, and SIP calculator with user-typed assumed return.
+    - Built `app/explore/fd/page.tsx`: displays all verified rows from `data/fd-rates.json` (unchanged) grouped by bank with 12/24/36/60-month tenures, side-by-side comparison table, General / Senior citizen toggle, source links and dates, maturity calculator via `fdMaturity()`, and DICGC ₹5 lakh note.
+    - Built `app/bridge/page.tsx`: starts from the user's real monthly surplus, emergency fund & costly debt prompt before columns, 5 neutral educational columns (Savings, FD, Debt/liquid fund, Equity fund, Stocks/IPO) with no ranking/score/recommended badge/default choice, and only FD illustration (from sourced rate) + SIP illustration (user-typed return).
+    - Turned on `funds: true`, `fd: true`, `bridge: true` in `lib/features.ts` (keeping `ipo: false`, `stocks: false` for Phase 4).
+    - Did not modify `data/fd-rates.json` or any pre-tested starter files.
+- Next: Phase 4 (IPOs, Stocks) — awaiting user check.
 - Problems / decisions:
   - `next build` requires network access for `next/font/google`; `typecheck` and `test` pass offline.
-  - Not yet tested in Phase 2: real browser mic recording, live Sarvam 105B / Saaras v4 / Bulbul v4 Flash responses, Playwright E2E, and deleting rows in live Supabase.
+  - Not yet tested in Phase 3: live MFAPI responses in browser, visual UI/mobile layout check, Playwright E2E.
