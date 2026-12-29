@@ -2,8 +2,8 @@ export const FEATURES = {
   funds: true,
   fd: true,
   bridge: true,
-  ipo: false,
-  stocks: false,
+  ipo: true,
+  stocks: true,
 } as const;
 
 export const hasExplore = () =>

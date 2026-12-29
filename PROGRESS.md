@@ -1,17 +1,17 @@
 # Progress (update after every phase; a new session starts by reading this)
-- Current phase: 3 (done — ready for user check before Phase 4)
+- Current phase: 4 (done — all feature phases complete; ready for user check and Section 8 testing/freeze)
 - Done:
   - Phase 0: Installed packages, Tailwind v4 tokens, dark "light table" shell, `lib/features.ts`, `lib/i18n.ts`, MIT `LICENSE`, git connected to `https://github.com/adarsh-aur/paisapilot.git`.
   - Phase 1: `StatementProvider`, `CountUpInr`, X-Ray (`/xray`), Money (`/money`).
   - Phase 2: Ask (`/ask` with 3 languages, voice mic, TTS Play/Stop/Replay, Evidence drawer), Privacy (`/privacy` with Delete all my data).
-  - Phase 3:
-    - Added `components/ExploreTabs.tsx` driven by `lib/features.ts`.
-    - Built `app/explore/funds/page.tsx`: MFAPI search via `/api/funds`, up to 3-fund comparison, Recharts NAV / indexed-100 chart (1Y/3Y/5Y), 1/3/5-year CAGR, source & date labels, and SIP calculator with user-typed assumed return.
-    - Built `app/explore/fd/page.tsx`: displays all verified rows from `data/fd-rates.json` (unchanged) grouped by bank with 12/24/36/60-month tenures, side-by-side comparison table, General / Senior citizen toggle, source links and dates, maturity calculator via `fdMaturity()`, and DICGC ₹5 lakh note.
-    - Built `app/bridge/page.tsx`: starts from the user's real monthly surplus, emergency fund & costly debt prompt before columns, 5 neutral educational columns (Savings, FD, Debt/liquid fund, Equity fund, Stocks/IPO) with no ranking/score/recommended badge/default choice, and only FD illustration (from sourced rate) + SIP illustration (user-typed return).
-    - Turned on `funds: true`, `fd: true`, `bridge: true` in `lib/features.ts` (keeping `ipo: false`, `stocks: false` for Phase 4).
-    - Did not modify `data/fd-rates.json` or any pre-tested starter files.
-- Next: Phase 4 (IPOs, Stocks) — awaiting user check.
+  - Phase 3: Explore tabs, Funds (`/explore/funds`), FDs (`/explore/fd`), Money Bridge (`/bridge`).
+  - Phase 4:
+    - Added `components/SafeTradingView.tsx` wrapping `TradingViewMini` with an ErrorBoundary and load/iframe fallback so if a widget fails it hides cleanly and keeps the stored summary.
+    - Built `app/explore/ipo/page.tsx`: renders `data/research.json` IPO summaries (`transline`, `shriram`), key points & risks with PDF page numbers, source PDF links, processed dates, and for Transline displays `"Open 28 to 30 Dec 2026"` linked to `https://dhan.co/blog/ipo/transline-technologies-ipo-in-focus/`.
+    - Built `app/explore/stocks/page.tsx`: maps `tcs` → `BSE:TCS`, `infosys` → `BSE:INFY`, `reliance` → `BSE:RELIANCE` with `SafeTradingView` alongside stored Q2FY27 summaries, PDF page numbers, and source PDF links.
+    - Enabled `ipo: true` and `stocks: true` in `lib/features.ts`.
+    - Did not modify `data/research.json`, `components/TradingViewMini.tsx`, or any other pre-tested starter file.
+- Next: Final freeze — Section 8 verification (secret scan, Playwright E2E, live tests, README).
 - Problems / decisions:
   - `next build` requires network access for `next/font/google`; `typecheck` and `test` pass offline.
-  - Not yet tested in Phase 3: live MFAPI responses in browser, visual UI/mobile layout check, Playwright E2E.
+  - Not yet tested in Phase 4: live TradingView iframe rendering in a browser, visual layout check at 360px/1440px, and Playwright E2E.
